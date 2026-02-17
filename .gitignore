@@ -20,3 +20,5 @@ figures/*.svg
 
 /.ipynb_checkpoints/
 **/*.quarto_ipynb
+
+/env/
