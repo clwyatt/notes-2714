@@ -3,7 +3,7 @@ status:
    git status . -- ':!docs'
 
 figures:
-   make -C figures -f Makefile_tikz
+   make -C figures -j $(nproc) -f Makefile_tikz
    make -C figures -f Makefile_ipe
 
 
