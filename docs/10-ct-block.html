@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.23">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -34,14 +34,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="./09-dt-conv.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7743ab93549fe57e350af7b50d1de34c.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-b754b9fd3853d7e56faef54c29c5d52b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-dd3f867a8242fdb793e0ec01cb489490.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0dbfb910a6b220bb4c6ff911565135dc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -84,7 +85,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -111,12 +112,28 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Supplementary Notes for ECE 2714: Signals and Systems</span>
+    <span class="navbar-title">ECE 2714 Supplementary Notes</span>
     </a>
   </div>
         <div class="quarto-navbar-tools tools-end">
     <a href="https://github.com/clwyatt/notes-2714" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-    <a href="./Supplementary-Notes-for-ECE-2714--Signals-and-Systems.epub" title="Download ePub" class="quarto-navigation-tool px-1" aria-label="Download ePub"><i class="bi bi-journal"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./Supplementary-Notes-for-ECE-2714--Signals-and-Systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./Supplementary-Notes-for-ECE-2714--Signals-and-Systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -498,11 +515,13 @@ window.Quarto = {
 <figcaption>Example block diagram of a system with two parallel connections followed by a series connection.</figcaption>
 </figure>
 </div>
-<p>We can determine the overall impulse response of this system using the distributive and associative properties <span class="math display">\[\begin{aligned}
+<p>We can determine the overall impulse response of this system using the distributive and associative properties</p>
+<p><span class="math display">\[\begin{align*}
   h(t) &amp;= \left[ h_1(t) + h_2(t)\right]*h_3(t)\\
   &amp;= h_1(t)*h_3(t) + h_2(t)*h_3(t)\\
   &amp;= \left[ e^{-2t}u(t)\right]*\left[ e^{-6t}u(t)\right] + \left[-e^{-4t}u(t) \right]*\left[ e^{-6t}u(t)\right]
-\end{aligned}\]</span> Using the convolution table from Lecture 8 we get the overall impulse response <span class="math display">\[h(t) = \frac{e^{-2 t}-e^{-6 t}}{4}u(t) - \frac{e^{-4 t}-e^{-6 t}}{2}u(t) = \frac{1}{4}e^{-2t}u(t) -\frac{1}{2}e^{-4t}u(t) + \frac{1}{4}e^{-6t}u(t)\]</span></p>
+\end{align*}\]</span></p>
+<p>Using the convolution table from Lecture 8 we get the overall impulse response <span class="math display">\[h(t) = \frac{e^{-2 t}-e^{-6 t}}{4}u(t) - \frac{e^{-4 t}-e^{-6 t}}{2}u(t) = \frac{1}{4}e^{-2t}u(t) -\frac{1}{2}e^{-4t}u(t) + \frac{1}{4}e^{-6t}u(t)\]</span></p>
 </div>
 </div>
 </section>
@@ -518,22 +537,24 @@ window.Quarto = {
 <figcaption>Block diagram of a first order differential system.</figcaption>
 </figure>
 </div>
-<p>Alternatively we could integrate the differential equation <span class="math display">\[\begin{aligned}
+<p>Alternatively we could integrate the differential equation</p>
+<p><span class="math display">\[\begin{align*}
   \frac{dy}{dt}(t) + ay(t) &amp;= x(t)\\
   \int\limits_{-\infty}^t \frac{dy}{dt}(\tau)\; d\tau + a\int\limits_{-\infty}^t y(\tau)\; d\tau &amp;= \int\limits_{-\infty}^t x(\tau)\; d\tau\\
   y(\tau) \Big|_{-\infty}^t  + a\int\limits_{-\infty}^t y(\tau)\; d\tau &amp;= \int\limits_{-\infty}^t x(\tau)\; d\tau\\
-\end{aligned}\]</span> Under the assumption <span class="math inline">\(y(-\infty) = 0\)</span> we can solve this for <span class="math inline">\(y(t)\)</span> to get <span class="math display">\[y(t) = -a\int\limits_{-\infty}^t y(\tau)\; d\tau + \int\limits_{-\infty}^t x(\tau)\; d\tau\]</span> which can be expressed as the block diagram</p>
+\end{align*}\]</span> Under the assumption <span class="math inline">\(y(-\infty) = 0\)</span> we can solve this for <span class="math inline">\(y(t)\)</span> to get <span class="math display">\[y(t) = -a\int\limits_{-\infty}^t y(\tau)\; d\tau + \int\limits_{-\infty}^t x(\tau)\; d\tau\]</span> which can be expressed as the block diagram</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/fig10_14.svg" class="img-fluid figure-img" alt="see caption"></p>
 <figcaption>Block diagram of a first order integral system.</figcaption>
 </figure>
 </div>
-<p>We can simplify this block diagram, by noting <span class="math display">\[\begin{aligned}
+<p>We can simplify this block diagram, by noting</p>
+<p><span class="math display">\[\begin{align*}
   y(t) &amp;= -a\int\limits_{-\infty}^t y(\tau)\; d\tau + \int\limits_{-\infty}^t
   x(\tau)\; d\tau\\
   &amp;= \int\limits_{-\infty}^t \left(-a y(\tau) +  x(\tau)\right)\; d\tau\\
-\end{aligned}\]</span> which requires only a single integrator</p>
+\end{align*}\]</span> which requires only a single integrator</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/fig10_15.svg" class="img-fluid figure-img" alt="see caption"></p>
@@ -640,13 +661,14 @@ window.Quarto = {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

@@ -120,11 +120,15 @@ Example
 ![Example block diagram of a system with two parallel connections followed by a series connection.](figures/fig10_12_2){fig-align="center" fig-alt="see caption"}
 
 We can determine the overall impulse response of this system using the
-distributive and associative properties $$\begin{aligned}
+distributive and associative properties
+
+\begin{align*}
   h(t) &= \left[ h_1(t) + h_2(t)\right]*h_3(t)\\
   &= h_1(t)*h_3(t) + h_2(t)*h_3(t)\\
   &= \left[ e^{-2t}u(t)\right]*\left[ e^{-6t}u(t)\right] + \left[-e^{-4t}u(t) \right]*\left[ e^{-6t}u(t)\right]
-\end{aligned}$$ Using the convolution table from Lecture 8 we get the
+\end{align*}
+
+Using the convolution table from Lecture 8 we get the
 overall impulse response
 $$h(t) = \frac{e^{-2 t}-e^{-6 t}}{4}u(t) - \frac{e^{-4 t}-e^{-6 t}}{2}u(t) = \frac{1}{4}e^{-2t}u(t) -\frac{1}{2}e^{-4t}u(t) + \frac{1}{4}e^{-6t}u(t)$$
 ::::
@@ -146,22 +150,27 @@ express this as a feedback motif
 ![Block diagram of a first order differential system.](figures/fig10_13){fig-align="center" fig-alt="see caption"}
 
 Alternatively we could integrate the differential equation
-$$\begin{aligned}
+
+\begin{align*}
   \frac{dy}{dt}(t) + ay(t) &= x(t)\\
   \int\limits_{-\infty}^t \frac{dy}{dt}(\tau)\; d\tau + a\int\limits_{-\infty}^t y(\tau)\; d\tau &= \int\limits_{-\infty}^t x(\tau)\; d\tau\\
   y(\tau) \Big|_{-\infty}^t  + a\int\limits_{-\infty}^t y(\tau)\; d\tau &= \int\limits_{-\infty}^t x(\tau)\; d\tau\\
-\end{aligned}$$ Under the assumption $y(-\infty) = 0$ we can solve this
+\end{align*}
+Under the assumption $y(-\infty) = 0$ we can solve this
 for $y(t)$ to get
 $$y(t) = -a\int\limits_{-\infty}^t y(\tau)\; d\tau + \int\limits_{-\infty}^t x(\tau)\; d\tau$$
 which can be expressed as the block diagram
 
 ![Block diagram of a first order integral system.](figures/fig10_14){fig-align="center" fig-alt="see caption"}
 
-We can simplify this block diagram, by noting $$\begin{aligned}
+We can simplify this block diagram, by noting
+
+\begin{align*}
   y(t) &= -a\int\limits_{-\infty}^t y(\tau)\; d\tau + \int\limits_{-\infty}^t
   x(\tau)\; d\tau\\
   &= \int\limits_{-\infty}^t \left(-a y(\tau) +  x(\tau)\right)\; d\tau\\
-\end{aligned}$$ which requires only a single integrator
+\end{align*}
+which requires only a single integrator
 
 ![Block diagram of a first order integral system using a single integrator.](figures/fig10_15){fig-align="center" fig-alt="see caption"}
 

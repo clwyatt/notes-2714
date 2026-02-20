@@ -238,7 +238,7 @@
   <use xlink:href="#glyph8-4" x="106.41115" y="120.7091"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph9-1" x="110.966" y="120.7091"/>
+  <use xlink:href="#glyph9-1" x="110.954126" y="120.7091"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
   <use xlink:href="#glyph10-1" x="118.255" y="122.5021"/>
@@ -247,13 +247,13 @@
   <use xlink:href="#glyph11-1" x="122.987" y="120.7091"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph12-1" x="132.632" y="120.7091"/>
+  <use xlink:href="#glyph12-1" x="132.622891" y="120.7091"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph13-1" x="144.393" y="120.7091"/>
+  <use xlink:href="#glyph13-1" x="144.374853" y="120.7091"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph14-1" x="151.321" y="120.7091"/>
+  <use xlink:href="#glyph14-1" x="151.296914" y="120.7091"/>
 </g>
 <path style=" stroke:none;fill-rule:evenodd;fill:rgb(82.7%,82.7%,82.7%);fill-opacity:0.75;" d="M 216.390625 163.910156 L 216.390625 182.628906 L 312.664062 182.628906 L 312.664062 163.910156 Z M 216.390625 163.910156 "/>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
@@ -271,7 +271,7 @@
   <use xlink:href="#glyph8-4" x="260.720562" y="176.794737"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph15-1" x="265.28525" y="176.794737"/>
+  <use xlink:href="#glyph15-1" x="265.263538" y="176.794737"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
   <use xlink:href="#glyph16-1" x="272.57425" y="178.587737"/>
@@ -280,13 +280,13 @@
   <use xlink:href="#glyph17-1" x="277.30625" y="176.794737"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph18-1" x="286.95025" y="176.794737"/>
+  <use xlink:href="#glyph18-1" x="286.942141" y="176.794737"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph19-1" x="298.71225" y="176.794737"/>
+  <use xlink:href="#glyph19-1" x="298.694103" y="176.794737"/>
 </g>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
-  <use xlink:href="#glyph20-1" x="305.64025" y="176.794737"/>
+  <use xlink:href="#glyph20-1" x="305.616164" y="176.794737"/>
 </g>
 </g>
 </svg>

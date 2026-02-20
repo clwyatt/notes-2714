@@ -179,12 +179,12 @@ Example
 ::::
 ::::{.example-container}
 Consider the function $z(t) = e^{-|t| + j2t}$. Lets convert it to polar and Cartesian form
-  \begin{aligned}
+  \begin{align*}
     z(t) &=  e^{-|t| + j2t}\\
     &=  \underbrace{e^{-|t|}}_{z_m(t)} e^{j\overbrace{2t}^{z_a(t)}}\\
     &=  e^{-|t|} (\cos(2t) + j\sin(2t))\\
     &=  \underbrace{e^{-|t|}\cos(2t)}_{z_r(t)} + j \underbrace{e^{-|t|}\sin(2t)}_{z_i(t)}
-  \end{aligned}
+  \end{align*}
   We can then visualize the function as plots of the real and imaginary functions,
 
 ![Example plots of the real and imaginary representation.](figures/fig25_3){fig-align="center" fig-alt="See the caption."}
@@ -203,10 +203,10 @@ There is a fair amount of algebra involved in the manipulation of expressions in
 ### Solving a simple system of trigonometric equations {.unnumbered}
 
 Consider the system of equations
-\begin{aligned}
+\begin{align*}
   x \cos(y) &= A\\
   x \cos(B + y) &= C
-\end{aligned}
+\end{align*}
 for constants $A,B,C \in \mathbb{R}$ and variables $x,y\in\mathbb{R}$. How do you solve this for $x,y$?
 
 First expand the second equation using the trigonometric identity for the cosine of addition of two angles:

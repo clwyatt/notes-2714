@@ -44,10 +44,10 @@ Now note that $N = \frac{2\pi}{\omega_0}$ so that
 $$\tilde{x}[n] = \frac{1}{2\pi} \sum\limits_{k = -N_1}^{N_2} X\left(e^{jk\omega_0}\right) e^{jk\omega_0 n} \; \omega_0$$
 Now let $N \rightarrow \infty$.
 
-\begin{aligned}
+\begin{align*}
   \lim_{N\rightarrow \infty} \tilde{x}[n] &= \lim_{N\rightarrow \infty} \frac{1}{2\pi} \sum\limits_{k = -N_1}^{N_2} X\left(e^{jk\omega_0}\right) e^{jk\omega_0 n} \; \omega_0\\
   x[n] &= \frac{1}{2\pi} \int_{2\pi} X\left(e^{j\omega}\right) e^{j\omega n} \; d\omega
-\end{aligned}
+\end{align*}
 
 This is shown graphically in the figure below. As $N$
 approaches infinity the sampling of the unit circle becomes infinite,
@@ -70,13 +70,12 @@ Example
 ::::{.example-container}
 Let $x[n] = \delta[n]$
 
-\begin{aligned}
+\begin{align*}
     X\left(e^{j\omega}\right) &= \sum\limits_{n = -\infty}^{\infty} x[n] e^{-j\omega n}\\
     &= \sum\limits_{n = -\infty}^{\infty} \delta[n] e^{-j\omega n}\\
     &= e^{-j\omega (0)}\\
     &= 1
-  
-\end{aligned}
+\end{align*}
 ::::
 :::
 
@@ -88,12 +87,11 @@ Example
 
 Let $x[n] = \left( \gamma \right)^n\; u[n]$
 
-\begin{aligned}
+\begin{align*}
     X\left(e^{j\omega}\right) &= \sum\limits_{n = -\infty}^{\infty} x[n] e^{-j\omega n}\\
     &= \sum\limits_{n = 0}^{\infty} \left( \gamma \right)^n \; e^{-j\omega n}\\
     &= \sum\limits_{n = 0}^{\infty} \left( \gamma e^{-j\omega} \right)^n
-  
-\end{aligned}
+\end{align*}
 
 Using the geometric series
 $\sum\limits_{n = 0}^{\infty} z^n = \frac{1}{1-z}$ for $|z| < 1$ gives:
@@ -167,14 +165,13 @@ Let $$X\left(e^{j\omega}\right) = \left\{ \begin{array}{lc}
   \right.
   \; \text{for}\; k\in\mathbb{Z} \;\text{and}\; \omega_c < \pi$$
 
-\begin{aligned}
+\begin{align*}
     x[n] &= \frac{1}{2\pi} \int_{2\pi} X\left(e^{j\omega}\right) e^{j\omega n} \; d\omega\\
     &= \frac{1}{2\pi} \int\limits_{-\omega_c}^{\omega_c}  e^{j\omega n} \; d\omega\\
     &= \frac{1}{2\pi} \frac{1}{jn} e^{j\omega n} \Bigg|_{-\omega_c}^{\omega_c}\\
     &= \frac{1}{\pi n} \left( \frac{1}{2j} e^{j\omega_c n} - \frac{1}{2j} e^{-j\omega_c n} \right)\\
     &= \frac{1}{\pi n} \sin(\omega_c n) = \frac{\omega_c}{\pi}\text{sinc}(\omega_c n)
-  
-\end{aligned}
+\end{align*}
 
 ::::
 :::
@@ -191,12 +188,11 @@ for $-\pi < \omega_0 < \pi$
 
 ![Plot of the impulse train in the DT Fourier domain.](figures/fig17_3){fig-align="center" fig-alt="See the caption."}
 
-\begin{aligned}
+\begin{align*}
     x[n] &= \frac{1}{2\pi} \int_{2\pi} X\left(e^{j\omega}\right) e^{j\omega n} \; d\omega\\
     &= \frac{1}{2\pi} \int\limits_{-\pi}^{\pi} \delta(\omega-\omega_0)e^{j\omega n} \; d\omega\\
     &= \frac{1}{2\pi} e^{j\omega_0 n}
-  
-\end{aligned}
+\end{align*}
 
 ::::
 :::
@@ -241,9 +237,9 @@ $$X\left(e^{j(\omega + 2\pi k)}\right) =  X\left(e^{j\omega}\right) \;\text{for}
   then for $a,b\in\mathbb{C}$
   $$a x_1[n] + b x_2[n] \; \stackrel{\mathcal{F}}{\longleftrightarrow} \; a X_1\left(e^{j\omega}\right) + b X_2\left(e^{j\omega}\right)$$
   Example:
-  \begin{aligned}
+  \begin{align*}
   \mathcal{F}\left\{ 2\left( \frac{1}{2}\right)^nu[n] -5 \left( -\frac{1}{4}\right)^nu[n] \right\} &= \frac{2}{1-\frac{1}{2}e^{-j\omega}} - \frac{5}{1+\frac{1}{4}e^{-j\omega}} 
-  \end{aligned}
+  \end{align*}
 
 - Time-shift Property. Let
   $$x[n] \; \stackrel{\mathcal{F}}{\longleftrightarrow} \; X\left(e^{j\omega}\right)$$
@@ -291,12 +287,11 @@ $$X\left(e^{j(\omega + 2\pi k)}\right) =  X\left(e^{j\omega}\right) \;\text{for}
   then
   $$n\, x[n] \; \stackrel{\mathcal{F}}{\longleftrightarrow} \; j \frac{d}{d\omega} X\left(e^{j\omega}\right)$$
   Example:
-  \begin{aligned}
+  \begin{align*}
       \mathcal{F}\left\{ n\left( \frac{1}{8}\right)^n u[n] \right\} &= j \frac{d}{d\omega} \left\{\frac{1}{1-\frac{1}{8}e^{-j\omega}} \right\}\\
       &= j \frac{-\left(-\frac{1}{8} (-j)e^{-j\omega}\right)}{\left( 1-\frac{1}{8}e^{-j\omega} \right)^2}\\
       &= \frac{\frac{1}{8}e^{-j\omega}}{\left( 1-\frac{1}{8}e^{-j\omega} \right)^2}
-    
-  \end{aligned}
+  \end{align*}
 
 - Parseval's Relation. Let
   $$x[n] \; \stackrel{\mathcal{F}}{\longleftrightarrow} \; X\left(e^{j\omega}\right)$$
@@ -317,12 +312,11 @@ $$X\left(e^{j(\omega + 2\pi k)}\right) =  X\left(e^{j\omega}\right) \;\text{for}
   is $x[n] = n\, \gamma_3^n\, u[n]$ where $|\gamma_1| < 1$,
   $|\gamma_2| < 1$, $|\gamma_3| < 1$. The output in the frequency domain
   is
-  \begin{aligned}
+  \begin{align*}
       Y\left(e^{j\omega}\right) &= H\left(e^{j\omega}\right) \, X\left(e^{j\omega}\right)\\
       &= \left[ \frac{1}{1-\gamma_1 e^{-j\omega}} + \frac{1}{1-\gamma_2 e^{-j\omega}} \right] \frac{\gamma_3 e^{-j\omega}}{\left( 1-\gamma_3 e^{-j\omega} \right)^2}\\
       &= \frac{\gamma_3 e^{-j\omega}}{\left(1-\gamma_1 e^{-j\omega}\right)\left( 1-\gamma_3 e^{-j\omega} \right)^2} + \frac{\gamma_3 e^{-j\omega}}{\left(1-\gamma_2 e^{-j\omega}\right)\left( 1-\gamma_3 e^{-j\omega} \right)^2} 
-    
-  \end{aligned}
+  \end{align*}
 
 - Multiplication (modulation) Property. Let
   $$x[n] \; \stackrel{\mathcal{F}}{\longleftrightarrow} \; X\left(e^{j\omega}\right)$$

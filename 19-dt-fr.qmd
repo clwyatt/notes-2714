@@ -148,17 +148,17 @@ $$
 Thus we can interpret the frequency response as telling us how the input sinusoids are scaled in magnitude and phase shifted as they pass through the system.
 
 By the linearity property this extends to real sinusoidal inputs since
-\begin{aligned}
+\begin{align*}
   x[n] &\longrightarrow y[n]\\
   \sin(\omega n) &\longrightarrow \frac{1}{2j}|H\left(e^{j\omega}\right)| e^{j\omega n + \angle H\left(e^{j\omega}\right)} - \frac{1}{2j}|H\left(e^{j\omega}\right)| e^{-j\omega n + \angle H\left(e^{j\omega}\right)}\\
   \sin(\omega n) &\longrightarrow |H\left(e^{j\omega}\right)|\sin(\omega n + \angle H\left(e^{j\omega}\right))  
-\end{aligned}
+\end{align*}
 and
-\begin{aligned}
+\begin{align*}
   x[n] &\longrightarrow y[n]\\
   \cos(\omega n) &\longrightarrow \frac{1}{2}|H\left(e^{j\omega}\right)| e^{j\omega n + \angle H\left(e^{j\omega}\right)} + \frac{1}{2}|H\left(e^{j\omega}\right)| e^{-j\omega n + \angle H\left(e^{j\omega}\right)}\\
   \cos(\omega n) &\longrightarrow |H\left(e^{j\omega}\right)|\cos(\omega n + \angle H\left(e^{j\omega}\right))  
-\end{aligned}
+\end{align*}
 
 Also by the linearity property this analysis extends to the DT Fourier representation of a signal (an infinite sum of sinusoids):
 $$

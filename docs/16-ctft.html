@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.23">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -34,14 +34,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="./15-dtfs.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7743ab93549fe57e350af7b50d1de34c.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-b754b9fd3853d7e56faef54c29c5d52b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-dd3f867a8242fdb793e0ec01cb489490.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0dbfb910a6b220bb4c6ff911565135dc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -84,7 +85,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -111,12 +112,28 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Supplementary Notes for ECE 2714: Signals and Systems</span>
+    <span class="navbar-title">ECE 2714 Supplementary Notes</span>
     </a>
   </div>
         <div class="quarto-navbar-tools tools-end">
     <a href="https://github.com/clwyatt/notes-2714" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-    <a href="./Supplementary-Notes-for-ECE-2714--Signals-and-Systems.epub" title="Download ePub" class="quarto-navigation-tool px-1" aria-label="Download ePub"><i class="bi bi-journal"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./Supplementary-Notes-for-ECE-2714--Signals-and-Systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./Supplementary-Notes-for-ECE-2714--Signals-and-Systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -383,10 +400,12 @@ window.Quarto = {
 <figcaption>Example of a finite-length signal and its periodic extension.</figcaption>
 </figure>
 </div>
-<p>The CT Fourier series coefficients are <span class="math display">\[\begin{aligned}
+<p>The CT Fourier series coefficients are</p>
+<p><span class="math display">\[\begin{align*}
   a_k &amp;= \frac{1}{T_0} \int\limits_{T_0} x_p(t) e^{-jk\omega_0 t}\; dt\\
   &amp;= \frac{1}{T_0} \int\limits_{-\infty}^{\infty} x(t) e^{-jk\omega_0 t}\; dt \mbox{ since } x(t) = 0 \mbox{ outside the interval } (A,B)\\
-\end{aligned}\]</span> Define the <em>CT Fourier Transform</em> of <span class="math inline">\(x(t)\)</span> as <span class="math display">\[\boxed{X(\omega) = \int\limits_{-\infty}^{\infty} x(t) e^{-j\omega t}\; dt}\]</span> so that <span class="math display">\[a_k = \frac{1}{T_0} X(k\omega_0)\]</span> are samples of <span class="math inline">\(X(\omega)\)</span> spaced at frequencies <span class="math inline">\(\omega_0\)</span>. By the CT Fourier series synthesis equation <span class="math display">\[x(t) = \sum\limits_{k = -\infty}^{\infty} \frac{1}{T_0} X(k\omega_0) e^{jk\omega_0 t}\]</span> Now, let <span class="math inline">\(T_0 \rightarrow \infty\)</span> so that the periodic copies move toward <span class="math inline">\(\infty\)</span> and <span class="math inline">\(x_p(t) \rightarrow x(t)\)</span>. At the same time the frequency sample spacing becomes infinitesimal and <span class="math display">\[X(k\omega_0) e^{jk\omega_0 t} \rightarrow X(\omega) e^{j\omega t}\; d\omega\]</span> To give the <em>Inverse Fourier Transform</em> <span class="math display">\[\boxed{x(t) = \frac{1}{2\pi} \int\limits_{-\infty}^{\infty} X(\omega)e^{j\omega t}\; d\omega}\]</span> This gives the <em>Fourier Transform Pair</em>: <span class="math display">\[\underbrace{X(\omega) = \mathcal{F}\{x(t)\} = \int\limits_{-\infty}^{\infty} x(t) e^{-j\omega t}\; dt}_{\text{Forward Transform / Analysis Equation}}
+\end{align*}\]</span></p>
+<p>Define the <em>CT Fourier Transform</em> of <span class="math inline">\(x(t)\)</span> as <span class="math display">\[\boxed{X(\omega) = \int\limits_{-\infty}^{\infty} x(t) e^{-j\omega t}\; dt}\]</span> so that <span class="math display">\[a_k = \frac{1}{T_0} X(k\omega_0)\]</span> are samples of <span class="math inline">\(X(\omega)\)</span> spaced at frequencies <span class="math inline">\(\omega_0\)</span>. By the CT Fourier series synthesis equation <span class="math display">\[x(t) = \sum\limits_{k = -\infty}^{\infty} \frac{1}{T_0} X(k\omega_0) e^{jk\omega_0 t}\]</span> Now, let <span class="math inline">\(T_0 \rightarrow \infty\)</span> so that the periodic copies move toward <span class="math inline">\(\infty\)</span> and <span class="math inline">\(x_p(t) \rightarrow x(t)\)</span>. At the same time the frequency sample spacing becomes infinitesimal and <span class="math display">\[X(k\omega_0) e^{jk\omega_0 t} \rightarrow X(\omega) e^{j\omega t}\; d\omega\]</span> To give the <em>Inverse Fourier Transform</em> <span class="math display">\[\boxed{x(t) = \frac{1}{2\pi} \int\limits_{-\infty}^{\infty} X(\omega)e^{j\omega t}\; d\omega}\]</span> This gives the <em>Fourier Transform Pair</em>: <span class="math display">\[\underbrace{X(\omega) = \mathcal{F}\{x(t)\} = \int\limits_{-\infty}^{\infty} x(t) e^{-j\omega t}\; dt}_{\text{Forward Transform / Analysis Equation}}
 \hspace{3em}
 \underbrace{x(t) = \mathcal{F}^{-1}\{X(\omega)\} = \frac{1}{2\pi} \int\limits_{-\infty}^{\infty} X(\omega)e^{j\omega t}\; d\omega}_{\text{Inverse Transform / Synthesis Equation}}\]</span> The forward transform decomposes <span class="math inline">\(x(t)\)</span> into an infinite number of complex sinusoids. The inverse transform synthesizes a signal as an infinite sum of the sinusoids. It is an example of an <em>Integral Transform</em>. Note the signal <span class="math inline">\(x(t)\)</span> and <span class="math inline">\(X(\omega)\)</span> are the same signal, just represented in different <em>domains</em>, the time-domain and frequency-domain respectively.</p>
 <p>Similar to the CT Fourier series, the function <span class="math inline">\(X(\omega)\)</span> is called the <em>spectrum</em> of the signal <span class="math inline">\(x(t)\)</span>. The magnitude spectrum is the function <span class="math inline">\(|X(\omega)|\)</span> and the phase spectrum is the function <span class="math inline">\(\angle X(\omega)\)</span>. It is common to plot the spectrum as the combination of the magnitude and phase spectrum.</p>
@@ -398,14 +417,13 @@ window.Quarto = {
 <h3 class="unnumbered anchored" data-anchor-id="fourier-transform-of-the-impulse.">Fourier Transform of the impulse.</h3>
 </section>
 <div class="example-container">
-Consider the signal <span class="math inline">\(x(t) = \delta(t)\)</span>. The Fourier transform is
-<span class="math display">\[\begin{aligned}
+<p>Consider the signal <span class="math inline">\(x(t) = \delta(t)\)</span>. The Fourier transform is</p>
+<p><span class="math display">\[\begin{align*}
     X(\omega) &amp;= \int\limits_{-\infty}^{\infty} x(t) e^{-j\omega t}\; dt\\
     &amp;= \int\limits_{-\infty}^{\infty} \delta(t) e^{-j\omega t}\; dt\\
     &amp;= e^{-j\omega (0)} \mbox{ by the sifting property}\\
     &amp;= 1
-  
-\end{aligned}\]</span>
+\end{align*}\]</span></p>
 </div>
 </div>
 <div class="example">
@@ -413,15 +431,14 @@ Consider the signal <span class="math inline">\(x(t) = \delta(t)\)</span>. The F
 <h3 class="unnumbered anchored" data-anchor-id="fourier-transform-of-the-causal-real-exponential.">Fourier transform of the causal real exponential.</h3>
 </section>
 <div class="example-container">
-Consider the signal <span class="math inline">\(x(t) = e^{at}u(t)\)</span> for <span class="math inline">\(a\in \mathbb{R}\)</span>. The Fourier transform is
-<span class="math display">\[\begin{aligned}
+<p>Consider the signal <span class="math inline">\(x(t) = e^{at}u(t)\)</span> for <span class="math inline">\(a\in \mathbb{R}\)</span>. The Fourier transform is</p>
+<p><span class="math display">\[\begin{align*}
     X(\omega) &amp;= \int\limits_{-\infty}^{\infty} x(t) e^{-j\omega t}\; dt\\
     &amp;= \int\limits_{0}^{\infty}  e^{at} \, e^{-j\omega t}\; dt\\
     &amp;= \int\limits_{0}^{\infty}  e^{(a-j\omega) t}\; dt\\
     &amp;= \frac{1}{a-j\omega } e^{(a-j\omega) t} \Big|_{0}^{\infty}\\
     &amp;= \frac{1}{a-j\omega } \left[ \lim_{T\rightarrow\infty} e^{(a-j\omega) T} - \underbrace{e^{(a-j\omega) (0)}}_{1}\right]
-  
-\end{aligned}\]</span>
+\end{align*}\]</span></p>
 <p>This example raises the question, of when does the Fourier Transform exist? Note if <span class="math inline">\(a &lt; 0\)</span> then the limit above converges to zero, otherwise the integral diverges. In the former case we say the Fourier transform exists, and in the latter that it does not. Thus</p>
 <p><span class="math display">\[X(\omega) = \frac{-1}{a-j\omega } = \frac{1}{j\omega-a} \mbox{ for } a &lt; 0\;.\]</span></p>
 <p>Note when <span class="math inline">\(a &lt; 0\)</span>, <span class="math inline">\(x(t)\)</span> is an energy signal. A sufficient, but not necessary condition for the Fourier transform to exist is that the signal be an energy signal.</p>
@@ -448,26 +465,21 @@ Figure&nbsp;16.1: Magnitude and phase spectrum for the example.
 </section>
 <div class="example-container">
 <p>Consider the signal <span class="math inline">\(x(t) = e^{j\omega_0 t}\)</span> for <span class="math inline">\(\omega_0\in \mathbb{R}\)</span>. The Fourier transform is</p>
-<span class="math display">\[\begin{aligned}
+<p><span class="math display">\[\begin{align*}
     X(\omega) &amp;= \int\limits_{-\infty}^{\infty} x(t) e^{-j\omega t}\; dt\\
     &amp;= \int\limits_{-\infty}^{\infty}  e^{j\omega_0 t} \, e^{-j\omega t}\; dt\\
     &amp;= \int\limits_{-\infty}^{\infty}  e^{-j(\omega_0-\omega) t}\; dt
-  
-\end{aligned}\]</span>
-<p>For <span class="math inline">\(\omega \neq \omega_0\)</span> this integral evaluates to</p>
-<span class="math display">\[\begin{aligned}
+\end{align*}\]</span> For <span class="math inline">\(\omega \neq \omega_0\)</span> this integral evaluates to</p>
+<p><span class="math display">\[\begin{align*}
     X(\omega) &amp;= \int\limits_{-\infty}^{\infty}  \cos((\omega-\omega_0) t)\; dt + j \int\limits_{-\infty}^{\infty}  \sin((\omega-\omega_0) t)\; dt\\
     &amp;= 0  
-\end{aligned}\]</span>
-<p>since the average value of a sinusoid is zero. When <span class="math inline">\(\omega = \omega_0\)</span> this integral diverges <span class="math display">\[\int\limits_{-\infty}^{\infty}  e^{-j(\omega_0-\omega) t}dt = \int\limits_{-\infty}^{\infty}  e^{-j(0) t} dt= \int\limits_{-\infty}^{\infty} dt = \infty\]</span> What signal is zero everywhere, but infinite at one point (I am hand-waving a bit here)? The delta function <span class="math display">\[X(\omega) = A\delta(\omega-\omega_0) \mbox{ for some constant } A.\]</span> To find the constant we can use the inverse transform</p>
-<span class="math display">\[\begin{aligned}
+\end{align*}\]</span> since the average value of a sinusoid is zero. When <span class="math inline">\(\omega = \omega_0\)</span> this integral diverges <span class="math display">\[\int\limits_{-\infty}^{\infty}  e^{-j(\omega_0-\omega) t}dt = \int\limits_{-\infty}^{\infty}  e^{-j(0) t} dt= \int\limits_{-\infty}^{\infty} dt = \infty\]</span> What signal is zero everywhere, but infinite at one point (I am hand-waving a bit here)? The delta function <span class="math display">\[X(\omega) = A\delta(\omega-\omega_0) \mbox{ for some constant } A.\]</span> To find the constant we can use the inverse transform</p>
+<p><span class="math display">\[\begin{align*}
     x(t) &amp;= \frac{1}{2\pi} \int\limits_{-\infty}^{\infty} X(\omega)e^{j\omega t}\; d\omega\\
     &amp;= \frac{1}{2\pi} \int\limits_{-\infty}^{\infty}  A\delta(\omega-\omega_0) e^{j\omega t}\; d\omega\\
     &amp;= \frac{1}{2\pi} A e^{j\omega_0 t}\\
     &amp;= e^{j\omega_0 t}
-  
-\end{aligned}\]</span>
-<p>which implies <span class="math inline">\(A = 2\pi\)</span>.</p>
+\end{align*}\]</span> which implies <span class="math inline">\(A = 2\pi\)</span>.</p>
 </div>
 </div>
 <div class="example">
@@ -476,14 +488,13 @@ Figure&nbsp;16.1: Magnitude and phase spectrum for the example.
 </section>
 <div class="example-container">
 <p>Consider the signal <span class="math inline">\(x(t) = \cos(\omega_0 t)\)</span> for <span class="math inline">\(\omega_0\in \mathbb{R}\)</span>. The Fourier transform can be found using the result in the previous example by noting</p>
-<span class="math display">\[\begin{aligned}
+<p><span class="math display">\[\begin{align*}
     X(\omega) &amp;= \int\limits_{-\infty}^{\infty} x(t) e^{-j\omega t}\; dt\\
     &amp;= \int\limits_{-\infty}^{\infty}  \cos(\omega_0 t) \, e^{-j\omega t}\; dt\\
     &amp;= \frac{1}{2}\int\limits_{-\infty}^{\infty}   e^{j\omega_0 t} \, e^{-j\omega t}\; dt + \frac{1}{2}\int\limits_{-\infty}^{\infty} e^{-j\omega_0 t} \, e^{-j\omega t}\; dt\\
     &amp;= \frac{1}{2} 2\pi \delta(\omega-\omega_0) + \frac{1}{2} 2\pi \delta(\omega+\omega_0)\\
     &amp;= \pi \delta(\omega-\omega_0) + \pi \delta(\omega+\omega_0)
-  
-\end{aligned}\]</span>
+\end{align*}\]</span></p>
 <p>This example highlights that the cosine signal is composed of exactly two frequencies.</p>
 </div>
 </div>
@@ -496,7 +507,7 @@ Figure&nbsp;16.1: Magnitude and phase spectrum for the example.
     1 &amp; |\omega| &lt; \omega_0\\
     0 &amp; \text{else}
   \end{cases}\]</span> The Inverse Fourier transform is</p>
-<span class="math display">\[\begin{aligned}
+<p><span class="math display">\[\begin{align*}
     x(t) &amp; = \frac{1}{2\pi} \int\limits_{-\infty}^{\infty} X(\omega)e^{j\omega t}\; d\omega\\
     &amp;= \frac{1}{2\pi} \int\limits_{-\omega_0}^{\omega_0} e^{j\omega t}\; d\omega\\
     &amp;= \frac{1}{2\pi} \frac{1}{jt} \left[ e^{j\omega_0 t} - e^{-j\omega_0 t}\right]\\
@@ -504,9 +515,7 @@ Figure&nbsp;16.1: Magnitude and phase spectrum for the example.
     &amp;= \frac{1}{\pi t} \sin(\omega_0 t)\\
     &amp;= \frac{\omega_0}{\pi} \frac{\sin(\omega_0 t)}{\omega_0 t}\\
     &amp;= \frac{\omega_0}{\pi} \mbox{sinc}(\omega_0 t)
-  
-\end{aligned}\]</span>
-<p>where <span class="math inline">\(\mbox{sinc}()\)</span> is the (unnormalized) <em>sinc function</em>.</p>
+\end{align*}\]</span> where <span class="math inline">\(\mbox{sinc}()\)</span> is the (unnormalized) <em>sinc function</em>.</p>
 </div>
 </div>
 <p><a href="26-formulas-tables.html#tbl-ctft" class="quarto-xref">Table&nbsp;<span>B.1</span></a> lists several CT Fourier transform results.</p>
@@ -597,13 +606,14 @@ Figure&nbsp;16.1: Magnitude and phase spectrum for the example.
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

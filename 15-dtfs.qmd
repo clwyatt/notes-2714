@@ -37,12 +37,16 @@ $<N> = \{ N_0, N_0 + 1,  \cdots (N_0 + N-1) \}$. This is called the
 One approach to find the coefficients $a_k$ is to note that there are a
 finite number of terms in the summation and the signal has a finite
 number of values over one period. This gives a system of $N$ linear
-equations in $N$ unknowns (the $a_k$'s) $$\begin{aligned}
+equations in $N$ unknowns (the $a_k$'s)
+
+\begin{align*}
   x[N_0] &= \sum\limits_{k = N_0}^{N_0 + N-1} a_k e^{jk\omega_0N_0}\\
   x[N_0+1] &= \sum\limits_{k = N_0}^{N_0 + N-1} a_k e^{jk\omega_0(N_0+1)}\\
   \vdots\hspace{2em} &= \hspace{2em}\vdots\\
   x[N_0+N-1] &= \sum\limits_{k = N_0}^{N_0 + N-1} a_k e^{jk\omega_0(N_0+N-1)}\\
-\end{aligned}$$ which can be solved to find the coefficients using
+\end{align*}
+
+which can be solved to find the coefficients using
 linear algebra.
 
 :::{.example}
@@ -56,10 +60,10 @@ $x[n] = \cdots -1, 1, -1, 1, -1, 1, \cdots$ where $x[0] = 1$. The period
 is $N=2$ so that $\omega_0 = \pi$. If we let $N_0 = 0$, the system of
 equations is
 
-\begin{aligned}
+\begin{align*}
     x[0] &= \sum\limits_{k = 0}^{1} a_k = a_0 + a_1 = 1\\
     x[1] &= \sum\limits_{k = 0}^{1} a_k e^{jk\pi} = a_0 - a_1 = -1  
-\end{aligned}
+\end{align*}
 
 which has the solution $a_0 = 0$ and $a_1 = 1$ and $x[n] = e^{j\pi n}$.\
 
@@ -76,13 +80,13 @@ We then interchange to order of summation on the right-hand-side
 $$\sum\limits_{n = N_0}^{N_0 + N-1} x[n]e^{-j\frac{2\pi r}{N} n} =  \sum\limits_{k = N_0}^{N_0 + N-1} a_k \underbrace{\sum\limits_{n = N_0}^{N_0 + N-1} e^{jk\omega_0n}e^{-j\frac{2\pi r}{N} n}}$$
 Since $\omega_0 = \frac{2\pi}{N}$, the bracketed term is
 
-\begin{aligned}
+\begin{align*}
 \sum\limits_{n = N_0}^{N_0 + N-1} e^{j(k-r)\frac{2\pi}{N} n} &= \begin{cases}
   N & \mbox{ if } k-r = 0, \pm N, \pm 2N, \cdots\\
   0 & \mbox{ else }
 \end{cases}\\
 &= N\delta[(k-r) + mN] \mbox{ for arbitrary } m \in \mathbb{Z}
-\end{aligned}
+\end{align*}
 
 and the
 right-hand side is
@@ -142,13 +146,12 @@ $$x[n] = \sum\limits_{k = N_0}^{N_0 + N-1} a_k e^{jk\omega_0n}$$ Where
 the coefficients are found using the analysis equation. Let $N_0 = 0$
 arbitrarily, then
 
-\begin{aligned}
+\begin{align*}
     a_k &= \frac{1}{N} \sum\limits_{n = 0}^{N-1} x[n]e^{-j\frac{2\pi}{N} k n }\\
     &= \frac{1}{N} \sum\limits_{n = 0}^{N-1} \gamma^n e^{-j\frac{2\pi}{N} k n }\\
     &= \frac{1}{N} \sum\limits_{n = 0}^{N-1} \left(\gamma e^{-j\frac{2\pi}{N} k}\right)^n\\
     a_k &= \frac{1}{N} \frac{1-\left(\gamma e^{-j\frac{2\pi}{N} k}\right)^N}{1-\left(\gamma e^{-j\frac{2\pi}{N} k}\right)}
-  
-\end{aligned}
+\end{align*}
 
 We can plot the spectrum of this signal (using for example Matlab)
 

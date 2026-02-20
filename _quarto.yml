@@ -7,9 +7,9 @@ book:
   author: "C.L. Wyatt"
   date: last-modified
   repo-url: https://github.com/clwyatt/notes-2714
-  downloads: [epub]
+  downloads: [pdf,epub]
   navbar:
-    title: "Supplementary Notes for ECE 2714: Signals and Systems"
+    title: "ECE 2714 Supplementary Notes"
     search: false
   sidebar:
     title: false
@@ -58,5 +58,12 @@ format:
     code-fold: true
     highlight-style: a11y-light
   epub: default
-
+  pdf:
+    pdf-engine: lualatex
+    documentclass: book
+    template-partials:
+      - doc-class.tex
+    papersize: letter
+    classoption: oneside 
+    
 bibliography: references.bib

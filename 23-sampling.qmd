@@ -36,11 +36,15 @@ $$x_1(t) = \sum\limits_{n=-\infty}^{\infty} a_n e^{j\tfrac{2\pi}{T_0}nt}$$
 where the Fourier series coefficients are
 $$a_n = \frac{1}{T_0} \int\limits_{-\frac{T_0}{2}}^{\frac{T_0}{2}} \delta(t) e^{-jn\omega_0 t} \; dt = \frac{1}{T_0}$$
 Now, lets take the Fourier Transform of the Fourier series
-representation $$\begin{aligned}
+representation
+
+\begin{align*}
 X_1(j\omega) &= \int\limits_{-\infty}^{\infty} \sum\limits_{n=-\infty}^{\infty} \frac{1}{T_0} e^{j\tfrac{2\pi}{T_0}nt}e^{j\omega t}\; dt\\
 &= \frac{1}{T_0} \sum\limits_{n=-\infty}^{\infty} \int\limits_{-\infty}^{\infty} e^{j\tfrac{2\pi}{T_0}nt}e^{j\omega t}\; dt\\
 &= \frac{2\pi}{T_0} \sum\limits_{n=-\infty}^{\infty} \delta(\omega - \omega_0 n)
-\end{aligned}$$ also an impulse train in the frequency domain. Now
+\end{align*}
+
+also an impulse train in the frequency domain. Now
 suppose we have another signal $x_2(t)$ and we multiply $x_1(t)$ and
 $x_2(t)$ to get a signal $y(t)$.
 $$y(t) = x_1(t) \cdot x_2(t) = \sum\limits_{n=-\infty}^{\infty} x_2(t) \delta(t-nT_0) = \sum\limits_{n=-\infty}^{\infty} x_2(nT_0) \delta(t-nT_0)$$
@@ -52,12 +56,16 @@ illustrated below
 
 Equivalently in the frequency domain the modulation theorem gives
 $$y(t) = x_1(t) \cdot x_2(t) \stackrel{\mathcal{F}}{\longleftrightarrow} \frac{1}{2\pi} X_1(j\omega) * X_2(j\omega) = Y(j\omega)$$
-Lets do the convolution $$\begin{aligned}
+Lets do the convolution
+
+\begin{align*}
   Y(j\omega) &= \frac{1}{2\pi} X_1(j\omega) * X_2(j\omega)\\
   &=  \frac{1}{2\pi} \left[  \frac{2\pi}{T_0} \sum\limits_{n=-\infty}^{\infty} \delta(\omega - \omega_0 n) \right] * X_2(j\omega)\\
   &= \frac{1}{2\pi} \int\limits_{-\infty}^{\infty}  \frac{2\pi}{T_0} \sum\limits_{n=-\infty}^{\infty} \delta(\omega - \omega^\prime - \omega_0 n) X_2(j\omega^\prime) \; d\omega^\prime\\
   &= \frac{1}{T_0} \sum\limits_{n=-\infty}^{\infty} X_2(j(\omega - n\omega_0)) 
-\end{aligned}$$ Thus the sampling process in the frequency domain causes
+\end{align*}
+
+Thus the sampling process in the frequency domain causes
 periodic replication of the Fourier transform of the signal being
 sampled, $x_2(t)$, which are sometimes called *images*. This signal
 $Y(j\omega)$ is periodic in $\omega_0 = \tfrac{2\pi}{T_0}$ *radians per

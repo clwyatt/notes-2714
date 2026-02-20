@@ -41,8 +41,7 @@ Solution: We first need to check if the system is stable using the
 region-of-convergence. Since the real part of the region of convergence
 includes the imaginary axis ($\Re s = 0$), the system is stable. To find
 the frequency response we substitute $s = j\omega$ to give
-$$H(j\omega) = \frac{2}{j\omega+5}$$\
-
+$$H(j\omega) = \frac{2}{j\omega+5}$$
 ::::
 :::
 
@@ -58,8 +57,7 @@ response of the system, if possible.\
 Solution: Again, we first need to check of the system is stable using
 the region-of-convergence. Since the real part of the region of
 convergence does not include the imaginary axis ($\Re s = 0$), the
-system is unstable. Thus, the frequency response does not exist.\
-
+system is unstable. Thus, the frequency response does not exist.
 ::::
 :::
 
@@ -85,8 +83,7 @@ Solution: If the system is stable, the Fourier transform of the impulse
 response exists. Since
 $$\int\limits_{0}^{\infty} \left| e^{-t}-e^{-6t} \right| \; dt < \int\limits_{0}^{\infty} e^{-t} \; dt < \infty$$
 the system is stable and the Fourier Transform exists, giving
-$$H(j\omega) = \mathcal{F}\left\{ \left(e^{-t}-e^{-6t}\right)u(t) \right\} = \mathcal{F}\left\{ \left(e^{-t}u(t) \right\} - \mathcal{F}\left\{e^{-6t}\right)u(t) \right\} = \frac{1}{j\omega + 1} - \frac{1}{j\omega + 6} = \frac{7}{6-\omega^2 + j7\omega}$$\
-
+$$H(j\omega) = \mathcal{F}\left\{ \left(e^{-t}-e^{-6t}\right)u(t) \right\} = \mathcal{F}\left\{ \left(e^{-t}u(t) \right\} - \mathcal{F}\left\{e^{-6t}\right)u(t) \right\} = \frac{1}{j\omega + 1} - \frac{1}{j\omega + 6} = \frac{7}{6-\omega^2 + j7\omega}$$
 ::::
 :::
 
@@ -125,8 +122,7 @@ $-5$. Since both are less than zero, the system is stable. Next we take
 the Fourier transform of both sides and apply the derivative property
 $$(j\omega)^2Y(j\omega) + 15(j\omega) Y(j\omega) + 50Y(j\omega) = 10X(j\omega)$$
 and rearrange to get the frequency response
-$$H(j\omega) = \frac{Y(j\omega)}{X(j\omega)} = \frac{10}{(j\omega)^2 + 15(j\omega) + 50} = \frac{10}{50-\omega^2 + j15\omega}$$\
-
+$$H(j\omega) = \frac{Y(j\omega)}{X(j\omega)} = \frac{10}{(j\omega)^2 + 15(j\omega) + 50} = \frac{10}{50-\omega^2 + j15\omega}$$
 ::::
 :::
 
@@ -160,15 +156,20 @@ sinsusoids are scaled in magnitude and phase shifted as they pass
 through the system.
 
 By the linearity property this extends to real sinusoidal inputs since
-$$\begin{aligned}
+
+\begin{align*}
   x(t) &\longrightarrow y(t)\\
   \sin(\omega t) &\longrightarrow \frac{1}{2j}|H(j\omega)| e^{j\omega t + \angle H(j\omega)} - \frac{1}{2j}|H(j\omega)| e^{-j\omega t + \angle H(j\omega)}\\
   \sin(\omega t) &\longrightarrow |H(j\omega)|\sin(\omega t + \angle H(j\omega))  
-\end{aligned}$$ and $$\begin{aligned}
+\end{align*}
+
+and
+
+\begin{align*}
   x(t) &\longrightarrow y(t)\\
   \cos(\omega t) &\longrightarrow \frac{1}{2}|H(j\omega)| e^{j\omega t + \angle H(j\omega)} + \frac{1}{2}|H(j\omega)| e^{-j\omega t + \angle H(j\omega)}\\
   \cos(\omega t) &\longrightarrow |H(j\omega)|\cos(\omega t + \angle H(j\omega))  
-\end{aligned}$$
+\end{align*}
 
 Also by the linearity property this analysis extends to the CT Fourier
 representation of a signal (an infinite sum of sinusoids):

@@ -9,6 +9,7 @@
 *.fdb_latexmk
 notes-2714.pdf
 version.tex
+index-luamml-mathml.html
 
 figures/*.dvi
 figures/*.png

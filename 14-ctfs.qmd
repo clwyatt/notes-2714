@@ -84,14 +84,18 @@ we need to find the coefficients
 $$a_k = \frac{1}{T_0} \int\limits_{0}^{T_0} x(t)e^{-jk\omega_0 t} \; dt$$
 Since the integration can be over any period, we can use the limits
 $[-1,1]$ and note that $T_0 = 2$ so that $\omega_0 = \pi$, giving the
-sequence of expressions $$\begin{aligned}
+sequence of expressions
+
+\begin{align*}
   a_k &= \frac{1}{2} \int\limits_{-1}^{1} t^2\,e^{-jk\pi t} \; dt\\
   &= \frac{1}{2} \left[ \int\limits_{-1}^{1} t^2\,\cos(-k\pi t) \; dt + j \int\limits_{-1}^{1} t^2\,\sin(-k\pi t) \; dt \right]\\
   &= \frac{1}{2} \left[ \int\limits_{-1}^{1} t^2\,\cos(k\pi t) \; dt + j \int\limits_{-1}^{1} - t^2\,\underbrace{\sin(k\pi t)}_{\text{always = 0}} \; dt \right]\\
   &= \frac{1}{2} \int\limits_{-1}^{1} t^2\,\cos(k\pi t) \; dt\; \mbox{ using an integration table }\\
   &= \frac{1}{2} \frac{4k\pi\overbrace{\cos(k\pi)}^{(-1)^k} + 2(k^2\pi^2-2)\overbrace{\sin(k\pi)}^{\text{always = 0}}}{k^3\pi^3}\\
  a_k &= \frac{2}{k^2\pi^2}\left(-1\right)^k
-\end{aligned}$$ This result is undefined for when $k=0$. In that case
+\end{align*}
+
+This result is undefined for when $k=0$. In that case
 note the original integral is
 $$a_0 = \frac{1}{2} \int\limits_{-1}^{1} t^2 \; dt = \frac{1}{6}t^3 \Big|_{-1}^{1} = \frac{1}{3}$$
 Thus the final approximation is
@@ -283,19 +287,18 @@ $$
 
 The coefficients are given by 
 
-\begin{aligned}
+\begin{align*}
     a_k &= \frac{1}{T_0} \int\limits_{T_0} x(t)e^{-jk\omega_0 t} \; dt\\
     &= \frac{1}{T_0} \left[ \int\limits_{0}^{\frac{T_0}{2}} Ae^{-jk\omega_0 t} \; dt + \int\limits_{\frac{T_0}{2}}^{T_0} -Ae^{-jk\omega_0 t} \; dt\right]\\
     &= \frac{1}{T_0} \left[ \frac{A}{-jk\omega_0}e^{-jk\omega_0 t} \Big|_{0}^{\frac{T_0}{2}} + \frac{-A}{-jk\omega_0}e^{-jk\omega_0 t} \Big|_{\frac{T_0}{2}}^{T_0}\right]\\
     &= \frac{1}{T_0} \frac{A}{jk\omega_0} \left[ -\left(e^{-jk\omega_0 \frac{T_0}{2}} - e^{0}\right) + \left(e^{-jk\omega_0 T_0} - e^{-jk\omega_0 \frac{T_0}{2}}\right)\right]
-  
-\end{aligned}
+\end{align*}
 
 Note that
 $\omega_0\frac{T_0}{2} = \frac{2\pi}{T_0}\frac{T_0}{2}= \pi$ and
 $\omega_0 T_0 = \frac{2\pi}{T_0}T_0 = 2\pi$ . Thus 
 
-\begin{aligned}
+\begin{align*}
     a_k &= \frac{1}{T_0} \frac{A}{jk\frac{2\pi}{T_0}} \left[ -\left(e^{-jk\pi} - e^{0}\right) + \left(e^{-jk2\pi} - e^{-jk\pi}\right)\right]\\
     &= \frac{A}{jk\pi}\left( 1-e^{-jk\pi}\right) \\
     &= \left\{ \begin{array}{lc}
@@ -303,7 +306,7 @@ $\omega_0 T_0 = \frac{2\pi}{T_0}T_0 = 2\pi$ . Thus
       \frac{2A}{jk\pi} & k \mbox{ odd}
     \end{array}
 \right.  
-\end{aligned}
+\end{align*}
 
 The amplitude spectrum is given by
 $$|a_k| = \left\{ \begin{array}{lc}

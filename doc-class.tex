@@ -1,0 +1,26 @@
+\RequirePackage{pdfmanagement-testphase}
+\DocumentMetadata{%
+testphase = {phase-III, title, math, table},
+pdfversion = 2.0,
+pdfstandard = ua-2,
+lang = en-US
+}
+\tagpdfsetup{table/header-rows={1}, math/alt/use}
+
+\documentclass[
+$for(babel-otherlangs)$
+  $babel-otherlangs$,
+$endfor$
+$if(babel-lang)$
+  $babel-lang$,
+$endif$
+$if(fontsize)$
+  $fontsize$,
+$endif$
+$if(papersize)$
+  $papersize$paper,
+$endif$
+$for(classoption)$
+  $classoption$$sep$,
+$endfor$
+]{$documentclass$}

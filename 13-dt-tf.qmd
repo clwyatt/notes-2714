@@ -24,12 +24,12 @@ We now consider a different decomposition based on the complex exponential, $z^n
 
 Let $x[n] = z^n$ for $z\in \mathbb{C}$, then $y[n] = h[n] * x[n] = x[n] * h[n]$ and by the definition of DT convolution
 
-\begin{aligned}
+\begin{align*}
   y[n] & = \sum\limits_{m = -\infty}^{\infty}h[m]x[n-m]\\
   &= \sum\limits_{m = -\infty}^{\infty}h[m]z^{n-m} = \sum\limits_{m = -\infty}^{\infty}h[m]z^{n}z^{-m}\\
   &= z^{n} \sum\limits_{m = -\infty}^{\infty}h[m]z^{-m}\\
   &= z^{n}H(z)
-\end{aligned}
+\end{align*}
 where $H(z) = \sum\limits_{m = -\infty}^{\infty}h[m]z^{-m}$ is the _Z Transform_ of the impulse response, $h[n]$. $H(z)$ is called the _transfer function_ or _Eigenvalue_ of the system and $z^{n}$ is the _Eigenfunction_ for DT LTI systems.
 
 Similar to the impulse function, the complex exponential is a special signal because its response is easy to determine. It is just the same signal scaled by a multiplicative factor as illustrated below:
@@ -91,17 +91,17 @@ Consider the DT system with impulse response response
 
    Substituting back into the output equation gives
    
-   \begin{aligned}
+   \begin{align*}
      y[n] &= H\left(e^{j}\right)\frac{1}{2}\left(e^{j}\right)^n + H\left(e^{-j}\right)\frac{1}{2}\left(e^{-j}\right)^n\\
      &= \frac{e^{j}}{e^{j}-\left(\frac{3}{4}\right)}\frac{1}{2}\left(e^{j}\right)^n + \frac{e^{-j}}{e^{-j}-\left(\frac{3}{4}\right)}\frac{1}{2}\left(e^{-j}\right)^n\\
-   \end{aligned}
+   \end{align*}
    We can simplify this expression using the polar form of the Eigenvalues
-   \begin{aligned}
+   \begin{align*}
      y[n] &= \frac{e^{j}}{e^{j}-\left(\frac{3}{4}\right)}\frac{1}{2}\left(e^{j}\right)^n + \frac{e^{-j}}{e^{-j}-\left(\frac{3}{4}\right)}\frac{1}{2}\left(e^{-j}\right)^n\\
      &= Re^{j\theta} \frac{1}{2}e^{jn} + Re^{-j\theta} \frac{1}{2}e^{-jn}\\
      &= R \frac{1}{2}e^{jn + j\theta} + R \frac{1}{2}e^{-jn -j\theta}\\
      &= R\cos(n + \theta)
-   \end{aligned}
+   \end{align*}
    where
    $$
    R = \left|\frac{e^{j}}{e^{j}-\left(\frac{3}{4}\right)}\right| \approx 1.153  \mbox{ and } \theta = \angle{\frac{e^{j}}{e^{j}-\left(\frac{3}{4}\right)}} \approx -0.815

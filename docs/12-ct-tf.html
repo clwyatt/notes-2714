@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.23">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -34,14 +34,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="./11-dt-block.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7743ab93549fe57e350af7b50d1de34c.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-b754b9fd3853d7e56faef54c29c5d52b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-dd3f867a8242fdb793e0ec01cb489490.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0dbfb910a6b220bb4c6ff911565135dc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -84,7 +85,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -111,12 +112,28 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Supplementary Notes for ECE 2714: Signals and Systems</span>
+    <span class="navbar-title">ECE 2714 Supplementary Notes</span>
     </a>
   </div>
         <div class="quarto-navbar-tools tools-end">
     <a href="https://github.com/clwyatt/notes-2714" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-    <a href="./Supplementary-Notes-for-ECE-2714--Signals-and-Systems.epub" title="Download ePub" class="quarto-navigation-tool px-1" aria-label="Download ePub"><i class="bi bi-journal"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./Supplementary-Notes-for-ECE-2714--Signals-and-Systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./Supplementary-Notes-for-ECE-2714--Signals-and-Systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -380,13 +397,13 @@ x(t) = \int\limits_{-\infty}^{\infty} x(\tau)\delta(t-\tau) \; d\tau \;\longrigh
 <p>We now consider a different decomposition based on the complex exponential, <span class="math inline">\(e^{st}\)</span> for <span class="math inline">\(s \in \mathbb{C}\)</span>, rather than <span class="math inline">\(\delta\)</span> functions. As we will see this decomposition simplifies convolution, turning it into multiplication.</p>
 <section id="eigenfunction-est-and-transfer-function-hs" class="level3" data-number="12.1.1">
 <h3 data-number="12.1.1" class="anchored" data-anchor-id="eigenfunction-est-and-transfer-function-hs"><span class="header-section-number">12.1.1</span> Eigenfunction <span class="math inline">\(e^{st}\)</span> and Transfer Function <span class="math inline">\(H(s)\)</span></h3>
-Let <span class="math inline">\(x(t) = e^{st}\)</span> for <span class="math inline">\(s\in \mathbb{C}\)</span>, then <span class="math inline">\(y(t) = h(t) * x(t) = x(t) * h(t)\)</span> and by the definition of convolution
-<span class="math display">\[\begin{aligned}
+<p>Let <span class="math inline">\(x(t) = e^{st}\)</span> for <span class="math inline">\(s\in \mathbb{C}\)</span>, then <span class="math inline">\(y(t) = h(t) * x(t) = x(t) * h(t)\)</span> and by the definition of convolution</p>
+<p><span class="math display">\[\begin{align*}
   y(t) &amp; = \int\limits_{-\infty}^{\infty}h(\tau)x(t-\tau)\; d\tau\\
   &amp;= \int\limits_{-\infty}^{\infty}h(\tau)e^{s(t-\tau)}\; d\tau = \int\limits_{-\infty}^{\infty}h(\tau)e^{st}e^{-s\tau}\; d\tau\\
   &amp;= e^{st} \int\limits_{-\infty}^{\infty}h(\tau)e^{-s\tau}\; d\tau\\
   &amp;= e^{st}H(s)
-\end{aligned}\]</span>
+\end{align*}\]</span></p>
 <p>where <span class="math inline">\(H(s) = \int\limits_{-\infty}^{\infty}h(\tau)e^{-s\tau}\; d\tau\)</span> is the <em>Laplace Transform</em> of the impulse response, <span class="math inline">\(h(t)\)</span>. <span class="math inline">\(H(s)\)</span> is called the <em>transfer function</em> or <em>Eigenvalue</em> of the system and <span class="math inline">\(e^{st}\)</span> is the <em>Eigenfunction</em> for CT LTI systems and is defined for values of <span class="math inline">\(s\)</span> in the <em>region-of-convergence</em> (ROC).</p>
 <p>Similar to the impulse function, the complex exponential is a special signal because it’s response is easy to determine. It is just the same signal scaled by a multiplicative factor as illustrated below:</p>
 <div class="quarto-figure quarto-figure-center">
@@ -400,12 +417,12 @@ Let <span class="math inline">\(x(t) = e^{st}\)</span> for <span class="math inl
 <p>Example</p>
 </div>
 <div class="example-container">
-Suppose <span class="math inline">\(H(s) = \frac{1}{s+1}\)</span> for ROC <span class="math inline">\(\text{Re}(s) &gt; -1\)</span> and <span class="math inline">\(x(t) = e^{(-4+j2\pi)t}\)</span>. Then the output is
-<span class="math display">\[\begin{aligned}
+<p>Suppose <span class="math inline">\(H(s) = \frac{1}{s+1}\)</span> for ROC <span class="math inline">\(\text{Re}(s) &gt; -1\)</span> and <span class="math inline">\(x(t) = e^{(-4+j2\pi)t}\)</span>. Then the output is</p>
+<p><span class="math display">\[\begin{align*}
   y(t) &amp;= H(-4+j2\pi)e^{(-4+j2\pi)t}\\
   &amp;= \frac{1}{-4+j2\pi+1}e^{(-4+j2\pi)t}\\
   &amp;= \frac{1}{-3+j2\pi}e^{(-4+j2\pi)t} \; ,
-\end{aligned}\]</span>
+\end{align*}\]</span></p>
 <p>another complex exponential.</p>
 </div>
 </div>
@@ -425,7 +442,7 @@ Suppose <span class="math inline">\(H(s) = \frac{1}{s+1}\)</span> for ROC <span 
 <p>Consider the CT system with impulse response response <span class="math display">\[
   h(t) = e^{-5t}u(t)
   \]</span> Determine the Eigenvalues that corresponds to the input <span class="math inline">\(x(t) = \cos(t)\)</span> and the output <span class="math inline">\(y(t)\)</span>.\</p>
-Solution: We note the cosine can be decomposed into two complex exponentials as <span class="math display">\[
+<p>Solution: We note the cosine can be decomposed into two complex exponentials as <span class="math display">\[
   \cos(t) = \frac{1}{2}e^{jt} + \frac{1}{2}e^{-jt}
   \]</span> Thus in terms of the general decomposition there are two terms with complex constants <span class="math inline">\(s_1 = 0+j\)</span> and <span class="math inline">\(s_2 = 0-j\)</span> and real constants <span class="math inline">\(a_1 = a_2 = \frac{1}{2}\)</span>. <span class="math display">\[
    x(t) = \sum_i a_i e^{s_it} = a_1 e^{s_1t} + a_2 e^{s_2t} = \frac{1}{2}e^{jt} + \frac{1}{2}e^{-jt} = \cos(t)
@@ -435,19 +452,15 @@ Solution: We note the cosine can be decomposed into two complex exponentials as 
    H(j) = \int\limits_{-\infty}^{\infty}h(\tau)e^{-j\tau}\; d\tau = \int\limits_{0}^{\infty} e^{-5\tau} \, e^{-j\tau}\; d\tau = \int\limits_{0}^{\infty} e^{-(j+5)\tau}\; d\tau = \frac{-1}{j+5} e^{-(j+5)\tau} \Big|_{0}^{\infty} = \frac{1}{j+5}  
    \]</span> Similarly <span class="math display">\[
    H(-j) = \int\limits_{-\infty}^{\infty}h(\tau)e^{j\tau}\; d\tau = \int\limits_{0}^{\infty} e^{-5\tau} \, e^{j\tau}\; d\tau = \int\limits_{0}^{\infty} e^{-(-j+5)\tau}\; d\tau = \frac{-1}{-j+5} e^{-(j+5)\tau} \Big|_{0}^{\infty} = \frac{1}{-j+5}  
-   \]</span> Substituting back into the output equation gives
-<span class="math display">\[\begin{aligned}
+   \]</span> Substituting back into the output equation gives <span class="math display">\[\begin{align*}
      y(t) &amp;= H(j) \frac{1}{2}e^{jt} + H(-j)\frac{1}{2}e^{-jt}\\
      &amp;=  \frac{1}{j+5} \frac{1}{2}e^{jt} + \frac{1}{-j+5} \frac{1}{2}e^{-jt}
-   \end{aligned}\]</span>
-We can simplify this expression using the polar form of the Eigenvalues
-<span class="math display">\[\begin{aligned}
+   \end{align*}\]</span> We can simplify this expression using the polar form of the Eigenvalues <span class="math display">\[\begin{align*}
      y(t) &amp;= \frac{1}{j+5} \frac{1}{2}e^{jt} + \frac{1}{-j+5} \frac{1}{2}e^{-jt}\\
      &amp;= Re^{j\theta} \frac{1}{2}e^{jt} + Re^{-j\theta} \frac{1}{2}e^{-jt}\\
      &amp;= R \frac{1}{2}e^{jt + j\theta} + R \frac{1}{2}e^{-jt -j\theta}\\
      &amp;= R\cos(t + \theta)
-   \end{aligned}\]</span>
-<p>where <span class="math display">\[
+   \end{align*}\]</span> where <span class="math display">\[
    R = \left|\frac{1}{j+5}\right| = \frac{1}{\sqrt{26}} \mbox{ and } \theta = \angle{\frac{1}{j+5}} = -\arctan \frac{1}{5}
    \]</span> Note for this system, given a sinusoidal input, the output is a scaled and phase shifted sinusoid at the same frequency, where the scaling factor and phase shift is system dependent. It is illustrative to compare this analysis to the time-domain analysis of the same impulse response and input using convolution.</p>
 </div>
@@ -528,13 +541,14 @@ We can simplify this expression using the polar form of the Eigenvalues
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

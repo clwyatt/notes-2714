@@ -37,10 +37,14 @@ $T_0 > B-A$. For example:
 ![Example of a finite-length signal and its periodic extension.](figures/fig16_1){fig-align="center" fig-alt="See the caption."}
 
 
-The CT Fourier series coefficients are $$\begin{aligned}
+The CT Fourier series coefficients are
+
+\begin{align*}
   a_k &= \frac{1}{T_0} \int\limits_{T_0} x_p(t) e^{-jk\omega_0 t}\; dt\\
   &= \frac{1}{T_0} \int\limits_{-\infty}^{\infty} x(t) e^{-jk\omega_0 t}\; dt \mbox{ since } x(t) = 0 \mbox{ outside the interval } (A,B)\\
-\end{aligned}$$ Define the *CT Fourier Transform* of $x(t)$ as
+\end{align*}
+
+Define the *CT Fourier Transform* of $x(t)$ as
 $$\boxed{X(\omega) = \int\limits_{-\infty}^{\infty} x(t) e^{-j\omega t}\; dt}$$
 so that $$a_k = \frac{1}{T_0} X(k\omega_0)$$ are samples of $X(\omega)$
 spaced at frequencies $\omega_0$. By the CT Fourier series synthesis
@@ -78,13 +82,13 @@ and phase spectrum.
 ::::{.example-container}
 
 Consider the signal $x(t) = \delta(t)$. The Fourier transform is
-\begin{aligned}
+
+\begin{align*}
     X(\omega) &= \int\limits_{-\infty}^{\infty} x(t) e^{-j\omega t}\; dt\\
     &= \int\limits_{-\infty}^{\infty} \delta(t) e^{-j\omega t}\; dt\\
     &= e^{-j\omega (0)} \mbox{ by the sifting property}\\
     &= 1
-  
-\end{aligned}
+\end{align*}
 
 ::::
 :::
@@ -96,14 +100,14 @@ Consider the signal $x(t) = \delta(t)$. The Fourier transform is
 ::::{.example-container}
 Consider the signal $x(t) = e^{at}u(t)$ for $a\in \mathbb{R}$. The
 Fourier transform is
-\begin{aligned}
+
+\begin{align*}
     X(\omega) &= \int\limits_{-\infty}^{\infty} x(t) e^{-j\omega t}\; dt\\
     &= \int\limits_{0}^{\infty}  e^{at} \, e^{-j\omega t}\; dt\\
     &= \int\limits_{0}^{\infty}  e^{(a-j\omega) t}\; dt\\
     &= \frac{1}{a-j\omega } e^{(a-j\omega) t} \Big|_{0}^{\infty}\\
     &= \frac{1}{a-j\omega } \left[ \lim_{T\rightarrow\infty} e^{(a-j\omega) T} - \underbrace{e^{(a-j\omega) (0)}}_{1}\right]
-  
-\end{aligned}
+\end{align*}
 
 This example raises the question, of when does the
 Fourier Transform exist? Note if $a < 0$ then the limit above converges
@@ -164,18 +168,17 @@ plt.show()
 Consider the signal $x(t) = e^{j\omega_0 t}$ for
 $\omega_0\in \mathbb{R}$. The Fourier transform is 
 
-\begin{aligned}
+\begin{align*}
     X(\omega) &= \int\limits_{-\infty}^{\infty} x(t) e^{-j\omega t}\; dt\\
     &= \int\limits_{-\infty}^{\infty}  e^{j\omega_0 t} \, e^{-j\omega t}\; dt\\
     &= \int\limits_{-\infty}^{\infty}  e^{-j(\omega_0-\omega) t}\; dt
-  
-\end{aligned} 
+\end{align*} 
 For $\omega \neq \omega_0$ this integral evaluates to
 
-\begin{aligned}
+\begin{align*}
     X(\omega) &= \int\limits_{-\infty}^{\infty}  \cos((\omega-\omega_0) t)\; dt + j \int\limits_{-\infty}^{\infty}  \sin((\omega-\omega_0) t)\; dt\\
     &= 0  
-\end{aligned} 
+\end{align*} 
 since the average value of a sinusoid is zero. When
 $\omega = \omega_0$ this integral diverges
 $$\int\limits_{-\infty}^{\infty}  e^{-j(\omega_0-\omega) t}dt = \int\limits_{-\infty}^{\infty}  e^{-j(0) t} dt= \int\limits_{-\infty}^{\infty} dt = \infty$$
@@ -184,13 +187,12 @@ hand-waving a bit here)? The delta function
 $$X(\omega) = A\delta(\omega-\omega_0) \mbox{ for some constant } A.$$
 To find the constant we can use the inverse transform 
 
-\begin{aligned}
+\begin{align*}
     x(t) &= \frac{1}{2\pi} \int\limits_{-\infty}^{\infty} X(\omega)e^{j\omega t}\; d\omega\\
     &= \frac{1}{2\pi} \int\limits_{-\infty}^{\infty}  A\delta(\omega-\omega_0) e^{j\omega t}\; d\omega\\
     &= \frac{1}{2\pi} A e^{j\omega_0 t}\\
     &= e^{j\omega_0 t}
-  
-\end{aligned}
+\end{align*}
 which implies $A = 2\pi$.
 ::::
 :::
@@ -205,14 +207,13 @@ Consider the signal $x(t) = \cos(\omega_0 t)$ for
 $\omega_0\in \mathbb{R}$. The Fourier transform can be found using the
 result in the previous example by noting 
 
-\begin{aligned}
+\begin{align*}
     X(\omega) &= \int\limits_{-\infty}^{\infty} x(t) e^{-j\omega t}\; dt\\
     &= \int\limits_{-\infty}^{\infty}  \cos(\omega_0 t) \, e^{-j\omega t}\; dt\\
     &= \frac{1}{2}\int\limits_{-\infty}^{\infty}   e^{j\omega_0 t} \, e^{-j\omega t}\; dt + \frac{1}{2}\int\limits_{-\infty}^{\infty} e^{-j\omega_0 t} \, e^{-j\omega t}\; dt\\
     &= \frac{1}{2} 2\pi \delta(\omega-\omega_0) + \frac{1}{2} 2\pi \delta(\omega+\omega_0)\\
     &= \pi \delta(\omega-\omega_0) + \pi \delta(\omega+\omega_0)
-  
-\end{aligned}
+\end{align*}
 
 This example highlights that the cosine signal is composed of exactly two frequencies.
 ::::
@@ -228,7 +229,7 @@ Consider the signal $$X(\omega) = \begin{cases}
     0 & \text{else}
   \end{cases}$$ The Inverse Fourier transform is 
   
-  \begin{aligned}
+  \begin{align*}
     x(t) & = \frac{1}{2\pi} \int\limits_{-\infty}^{\infty} X(\omega)e^{j\omega t}\; d\omega\\
     &= \frac{1}{2\pi} \int\limits_{-\omega_0}^{\omega_0} e^{j\omega t}\; d\omega\\
     &= \frac{1}{2\pi} \frac{1}{jt} \left[ e^{j\omega_0 t} - e^{-j\omega_0 t}\right]\\
@@ -236,8 +237,7 @@ Consider the signal $$X(\omega) = \begin{cases}
     &= \frac{1}{\pi t} \sin(\omega_0 t)\\
     &= \frac{\omega_0}{\pi} \frac{\sin(\omega_0 t)}{\omega_0 t}\\
     &= \frac{\omega_0}{\pi} \mbox{sinc}(\omega_0 t)
-  
-\end{aligned}
+\end{align*}
 where $\mbox{sinc}()$ is the (unnormalized) *sinc function*.
 ::::
 :::

@@ -61,9 +61,10 @@ signal over a limited time-interval, at samples of the frequency axis.
 
 Similarly, in the case of the Inverse CTFT, if the signal $X(j\omega)$
 is non-zero only over some interval $(\omega_1, \omega_2)$, then
-$$\begin{aligned}
+\begin{align*}
   \mathcal{F}^{-1}\{ X(j\omega) \} &= \frac{1}{2\pi} \int\limits_{\omega_1}^{\omega_2} X(j\omega) e^{j\omega t} \; dt\\ &\approx \frac{1}{2\pi} \sum_{k = 0}^{M-1} \frac{\omega_2-\omega_1}{M} X\left(\omega_1 + k\frac{\omega_2-\omega_1}{M}\right) e^{j \left(\omega_1 + k\frac{\omega_2-\omega_1}{M}\right)t} 
-\end{aligned}$$ for large $M$. If we define the frequency sample spacing
+\end{align*}
+for large $M$. If we define the frequency sample spacing
 as $W = \frac{\omega_2-\omega_1}{M}$, then
 $$x(t) \approx \sum_{m = 0}^{M-1} \frac{W}{2\pi}  \, X\left(\omega_1 + kW\right) e^{j\left(\omega_1 + kW\right)t}$$
 
@@ -126,20 +127,28 @@ Signal dft(const Signal & in){
 Because of the nested for loops the number of multiplies and adds
 required to compute the DFT is proportional to the number of samples in
 the signal, squared. However, by expanding the complex exponential we
-see $$\begin{aligned}
+see
+
+\begin{align*}
   X[k] &= \sum_{n = 0}^{N-1}  x[n] e^{-j \frac{2\pi}{N}k n}\\
   &= \sum_{n = 0}^{N-1}  x[n] \left\{ \cos\left( -\frac{2\pi}{N}k n\right) + j \sin\left(-\frac{2\pi}{N}k n \right)\right\}\\
   &= \sum_{n = 0}^{N-1}  x[n] \left\{ \cos\left( \frac{2\pi}{N}k n\right) - j \sin\left(\frac{2\pi}{N}k n \right)\right\}
-\end{aligned}$$ Which can be compactly written as $$X = \mathcal{W} x$$
+\end{align*}
+
+Which can be compactly written as $$X = \mathcal{W} x$$
 where $x \in \mathbb{C}^N$ is the sampled signal treated as a
 complex-valued vector, and $\mathcal{W} \in \mathbb{C}^{N\times N}$ is a
 complex-valued matrix with entries
 $$\mathcal{W}_{k\,n} = \cos\left( \frac{2\pi}{N}k n\right) - j \sin\left(\frac{2\pi}{N}k n \right) = \left( e^{-j\frac{2\pi}{N}}\right)^{kn}$$
 
-Similarly for the inverse DFT $$\begin{aligned}
+Similarly for the inverse DFT
+
+\begin{align*}
   x[n] &= \sum_{k = 0}^{N-1}  X[k] e^{j \frac{2\pi}{N}k n}\\
   &= \sum_{k = 0}^{N-1}  X[k] \left\{ \cos\left( \frac{2\pi}{N}k n\right) + j \sin\left(\frac{2\pi}{N}k n \right)\right\}
-\end{aligned}$$ Which can be compactly written as
+\end{align*}
+
+Which can be compactly written as
 $$x = \frac{1}{N} \mathcal{W}^{*} X$$
 
 This implies $\frac{1}{N}\mathcal{W}\mathcal{W}^* = I$ and that

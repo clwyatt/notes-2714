@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.23">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -34,14 +34,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="./24-recon.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7743ab93549fe57e350af7b50d1de34c.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-b754b9fd3853d7e56faef54c29c5d52b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-dd3f867a8242fdb793e0ec01cb489490.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0dbfb910a6b220bb4c6ff911565135dc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -84,7 +85,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -111,12 +112,28 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Supplementary Notes for ECE 2714: Signals and Systems</span>
+    <span class="navbar-title">ECE 2714 Supplementary Notes</span>
     </a>
   </div>
         <div class="quarto-navbar-tools tools-end">
     <a href="https://github.com/clwyatt/notes-2714" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-    <a href="./Supplementary-Notes-for-ECE-2714--Signals-and-Systems.epub" title="Download ePub" class="quarto-navigation-tool px-1" aria-label="Download ePub"><i class="bi bi-journal"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./Supplementary-Notes-for-ECE-2714--Signals-and-Systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./Supplementary-Notes-for-ECE-2714--Signals-and-Systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -563,14 +580,12 @@ z(t) = z_m(t) e^{jz_a(t)}
 <p>Example</p>
 </div>
 <div class="example-container">
-Consider the function <span class="math inline">\(z(t) = e^{-|t| + j2t}\)</span>. Lets convert it to polar and Cartesian form
-<span class="math display">\[\begin{aligned}
+<p>Consider the function <span class="math inline">\(z(t) = e^{-|t| + j2t}\)</span>. Lets convert it to polar and Cartesian form <span class="math display">\[\begin{align*}
     z(t) &amp;=  e^{-|t| + j2t}\\
     &amp;=  \underbrace{e^{-|t|}}_{z_m(t)} e^{j\overbrace{2t}^{z_a(t)}}\\
     &amp;=  e^{-|t|} (\cos(2t) + j\sin(2t))\\
     &amp;=  \underbrace{e^{-|t|}\cos(2t)}_{z_r(t)} + j \underbrace{e^{-|t|}\sin(2t)}_{z_i(t)}
-  \end{aligned}\]</span>
-<p>We can then visualize the function as plots of the real and imaginary functions,</p>
+  \end{align*}\]</span> We can then visualize the function as plots of the real and imaginary functions,</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/fig25_3.svg" class="img-fluid figure-img" alt="See the caption."></p>
@@ -593,12 +608,10 @@ Consider the function <span class="math inline">\(z(t) = e^{-|t| + j2t}\)</span>
 <p>There is a fair amount of algebra involved in the manipulation of expressions in this course. Beyond the standard items there are a few techniques you might have missed or don’t remember that come in handy.</p>
 <section id="solving-a-simple-system-of-trigonometric-equations" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="solving-a-simple-system-of-trigonometric-equations">Solving a simple system of trigonometric equations</h3>
-Consider the system of equations
-<span class="math display">\[\begin{aligned}
+<p>Consider the system of equations <span class="math display">\[\begin{align*}
   x \cos(y) &amp;= A\\
   x \cos(B + y) &amp;= C
-\end{aligned}\]</span>
-<p>for constants <span class="math inline">\(A,B,C \in \mathbb{R}\)</span> and variables <span class="math inline">\(x,y\in\mathbb{R}\)</span>. How do you solve this for <span class="math inline">\(x,y\)</span>?</p>
+\end{align*}\]</span> for constants <span class="math inline">\(A,B,C \in \mathbb{R}\)</span> and variables <span class="math inline">\(x,y\in\mathbb{R}\)</span>. How do you solve this for <span class="math inline">\(x,y\)</span>?</p>
 <p>First expand the second equation using the trigonometric identity for the cosine of addition of two angles:</p>
 <p><span class="math display">\[
 x \cos(B + y) = x \cos(B)\cos(y) - x \sin(B)\sin(y) = C
@@ -981,13 +994,14 @@ y(t) = e^{-t}\left(C_1 + C_2t\right)
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
