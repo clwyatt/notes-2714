@@ -96,7 +96,7 @@ $$
 \frac{1}{j}\cdot z = e^{-j\tfrac{\pi}{2}}\cdot |z|\cdot e^{j\angle z} = |z|\cdot e^{j(\angle z - \tfrac{\pi}{2})} 
 $$
 
-A related expression that will be very useful to us is _Eulers formula_: $e^{j\theta} = \cos(\theta) + j\sin(\theta)$. From this we can derive the relations:
+A related expression that will be very useful to us is _Euler's formula_: $e^{j\theta} = \cos(\theta) + j\sin(\theta)$. From this we can derive the relations:
 $$
 \cos(\theta) = \frac{1}{2} e^{j\theta} + \frac{1}{2} e^{-j\theta}
 $$
@@ -606,14 +606,14 @@ We will be building and characterizing physical circuits to better connect the c
 
 ECE 2514 is required for the ability to model and simulate physical systems using computational tools, and basic programming ability.
 
-* Matlab for general computation and plotting
+* Matlab and/or Python for general computation and plotting
 * C++ (a small subset) for implementing digital filters
 
 For general computation we don't require Matlab and Mathematica, Python, or Julia work as well. Matlab is required for access to filter design functionality using the signal processing toolbox, although Python with the SciPy.signal library provides similar functionality. 
 
 ### Plotting and Visualization {.unnumbered}
 
-We assume you can plot real and complex functions using Matlab/Python/Julia/Mathematica, label axes appropriately, and generate readable graphics for inclusion in problem set solutions and the project report.
+We assume you can plot real and complex functions using Matlab/Python/Julia/Mathematica, label axes appropriately, and generate readable graphics for inclusion in problem set solutions and the lab reports. Several examples are provided in the notes.
 
 ## Digital Systems
 
@@ -621,14 +621,71 @@ ECE 2544 is required for for knowledge of digital signal representation and the 
 
 ### Binary Representation of Integers vs Floating Point {.unnumbered}
 
-TODO
+Given a value $x$, the fixed-point representation is
 
-### shift registers {.unnumbered}
+$$
+x = (b_{-A}, b_{-A+1}, \ldots, b_{-1}, b_0, b_1, \ldots, b_B)_r
+$$
+where $r$ is the radix and $b_i\in[0,(r-1)]$ is a digit.
 
-TODO
+$$
+x = \sum\limits_{i = -A}^B b_i\, r^{-i}
+$$
+  
+We are interested in base 2 ($r=2$) where digits $(0,1)$ are called bits.
+ 
+- $b_{-A}$ is the most-significant bit (MSB) 
+- $b_{B}$ is the least-significant bit (LSB) 
 
-### adders and multipliers {.unnumbered}
+The location of the point is implied. Unsigned N-bit numbers where $A = N-1$ and $B = 0$ can store positive integers $[0,2^N-1]$
 
-TODO
+In digital systems our values are often less than 1 in magnitude, thus we generally use the fractional format where $A = 0$, $B=N-1$
+
+$$
+x = 2^A \sum\limits_{i = 0}^{N-1} b_i\, 2^{-i}
+$$
+and assume $2^A = 1$. This is called the Q1.n format.
+
+In general the Qm.n format uses m bits for the integer part and n bits for the fractional part. When multiplying and adding numbers the formats need to match. To convert between formats use the shifting operators (<< and >>) in C.
+
+There are multiple ways to represent negative numbers in fixed-point.
+
+- sign magnitude
+  $$
+  x \geq 0 \qquad (0.b_1,b_2,\ldots,b_B)_2
+  $$
+  $$
+  x < 0 \qquad (1.b_1,b_2,\ldots,b_B)_2
+  $$
+- ones-complement
+  $$
+  x < 0 \qquad (1.\bar{b}_1,\bar{b}_2,\ldots,\bar{b}_B)_2
+  $$
+  $$
+  x \geq 0 \qquad \text{bitwise complement}
+  $$
+- twos-complement
+  $$
+  x < 0 \qquad (1.\bar{b}_1,\bar{b}_2,\ldots,\bar{b}_B)_2 + (0.0,0,0,\ldots,1)_2  
+  $$
+  modulo-2 and ignore the carry.
+  
+Most ALUs, including those in general purpose CPUs and digital signal processors, use twos-complement.
+  
+The alternative to fractional fixed-point arithmetic is floating point. In fixed point the resolution is fixed, and the distance between numbers is
+
+$$
+\Delta = \frac{x_{max} - x_{min}}{2^N}
+$$
+
+Floating point representations increase the dynamic range at cost of varying resolution and significant hardware complexity
+  
+$$
+x = M\cdot2^E
+$$
+where $M$ is a sign-magnitude fraction and $E$ is a signed integer.
+
+There are many floating-point formats (number of bits for M and E, how to handle $0,\infty$, NAN etc), but IEEE 754 is a widespread standard. Using floating point is a cost/performance trade-off. Using fixed point allows for a faster sampling rate for real-time systems compared to floating-point, but introduces signal quantization and coefficient quantization errors, as well as arithmetic errors, e.g. round-off, truncation, overflow, and underflow errors.
+
 
 
