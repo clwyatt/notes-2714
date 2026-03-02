@@ -45,6 +45,7 @@ book:
   appendices:
     - 25-prereqs.qmd
     - 26-formulas-tables.qmd
+    - 27-deep.qmd
     - image-descriptions.qmd
     - references.qmd
 
