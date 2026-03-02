@@ -368,8 +368,14 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./27-deep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Deeper Dives into Particular Topics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./image-descriptions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Detailed Image Descriptions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Detailed Image Descriptions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -401,7 +407,11 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#bode-plots" id="toc-bode-plots" class="nav-link" data-scroll-target="#bode-plots"><span class="header-section-number">18.3.1</span> Bode plots</a></li>
   </ul></li>
-  <li><a href="#ctfr-of-first-and-second-order-systems" id="toc-ctfr-of-first-and-second-order-systems" class="nav-link" data-scroll-target="#ctfr-of-first-and-second-order-systems"><span class="header-section-number">18.4</span> CTFR of first and second order systems</a></li>
+  <li><a href="#ctfr-of-first-and-second-order-systems" id="toc-ctfr-of-first-and-second-order-systems" class="nav-link" data-scroll-target="#ctfr-of-first-and-second-order-systems"><span class="header-section-number">18.4</span> CTFR of first and second order systems</a>
+  <ul class="collapse">
+  <li><a href="#first-order-frequency-response" id="toc-first-order-frequency-response" class="nav-link" data-scroll-target="#first-order-frequency-response"><span class="header-section-number">18.4.1</span> First-order frequency response</a></li>
+  <li><a href="#second-order-frequency-response" id="toc-second-order-frequency-response" class="nav-link" data-scroll-target="#second-order-frequency-response"><span class="header-section-number">18.4.2</span> Second-order frequency response</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -476,13 +486,13 @@ Solution: If the system is stable, the Fourier transform of the impulse response
 <section id="directly-from-a-lccde" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="directly-from-a-lccde">Directly from a LCCDE</h3>
 <p>By the convolution theorem of the CTFT, the frequency response is the ratio of the output to input in the frequency domain, i.e. <span class="math display">\[H(j\omega) = \frac{Y(j\omega)}{X(j\omega)}\]</span> We can easily determine this ratio from the LCCDE representation of the system using the derivative property of the Fourier Transform. Recall this property states if <span class="math inline">\(\mathcal{F}\{x(t)\} = X(j\omega)\)</span> then <span class="math display">\[\mathcal{F}\left\{\frac{d^n x}{dt^n}(t) \right\} = (j\omega)^n  X(j\omega) \; .\]</span></p>
-<p>If the system is stable (and thus the frequency response exists) then <strong>all</strong> roots of the characteriztic equation <span class="math inline">\(Q(D)\)</span> have real parts that are less than zero. If the system is stable we can take the Fourier transform of each term of the LCCDE using the derivative property, then algebrically solve for the ratio of output to input. Note this provides a signifigant savings in analysis effort since we do not have to first find the impulse response, then take its Fourier transform to arrive at the frequency response (although that approach is still valid).</p>
+<p>If the system is stable (and thus the frequency response exists) then <strong>all</strong> roots of the characteristic equation <span class="math inline">\(Q(D)\)</span> have real parts that are less than zero. If the system is stable we can take the Fourier transform of each term of the LCCDE using the derivative property, then algebraically solve for the ratio of output to input. Note this provides a significant savings in analysis effort since we do not have to first find the impulse response, then take its Fourier transform to arrive at the frequency response (although that approach is still valid).</p>
 <div class="example">
 <div class="example-header">
 <p>Example</p>
 </div>
 <div class="example-container">
-<p>Consider a system decribed by the LCCDE <span class="math display">\[\frac{d^2y}{dt^2}(t) + 15\frac{dy}{dt}(t) + 50y(t) = 10x(t)\]</span> Determine the frequency response of the system, if possible.</p>
+<p>Consider a system described by the LCCDE <span class="math display">\[\frac{d^2y}{dt^2}(t) + 15\frac{dy}{dt}(t) + 50y(t) = 10x(t)\]</span> Determine the frequency response of the system, if possible.</p>
 <p>Solution: We first need to check for stability. The characteristic equation is <span class="math inline">\(Q(D) = D^2 + 15D + 50\)</span> which has two real roots <span class="math inline">\(-10\)</span> and <span class="math inline">\(-5\)</span>. Since both are less than zero, the system is stable. Next we take the Fourier transform of both sides and apply the derivative property <span class="math display">\[(j\omega)^2Y(j\omega) + 15(j\omega) Y(j\omega) + 50Y(j\omega) = 10X(j\omega)\]</span> and rearrange to get the frequency response <span class="math display">\[H(j\omega) = \frac{Y(j\omega)}{X(j\omega)} = \frac{10}{(j\omega)^2 + 15(j\omega) + 50} = \frac{10}{50-\omega^2 + j15\omega}\]</span></p>
 </div>
 </div>
@@ -520,7 +530,7 @@ Solution: If the system is stable, the Fourier transform of the impulse response
 <section id="bode-plots" class="level3" data-number="18.3.1">
 <h3 data-number="18.3.1" class="anchored" data-anchor-id="bode-plots"><span class="header-section-number">18.3.1</span> Bode plots</h3>
 <p>We can visualize the frequency response as a plot of the real and imaginary part, or, of the magnitude and phase. Since the magnitude and phase allow us to directly see the system behavior at a given frequency, those plots are much more useful.</p>
-<p>Rather than simply plot the magnitude and phase as a function of <span class="math inline">\(\omega\)</span>, it is common to change the abscissa (horizontal / <span class="math inline">\(\omega\)</span>-axis) to be on a logarithmic scale and so only plot the positive frequency portion of the spectrum (recall if the signal is real, the frequency response is even, so no information is lost). This is because the frequency response for physically realizable systems changes slowly as a function of frequency. Plotting on a log-scale compresses this information horizontally so that we can see how a wide range of frequency content is scaled. When plotting the magnitude spectrum it is also common to make the ordinate (vertical / gain axis) to be in decibels (dB). This is because of Weber’s law, which states the humans perceive a doubling in strength of stimulus, when it is actually a ten-fold increase. Thus the magnitude of the frequency response in dB is <span class="math inline">\(20 \log_{10} |H(j\omega)|\)</span>. When the frequency response is plotted this particular way we get what is called a <em>Bode plot</em> (after the engineer Hendrik Wade Bode, an important figure in the development of control theory).</p>
+<p>Rather than simply plot the magnitude and phase as a function of <span class="math inline">\(\omega\)</span>, it is common to change the abscissa (horizontal / <span class="math inline">\(\omega\)</span>-axis) to be on a logarithmic scale and so only plot the positive frequency portion of the spectrum (recall if the signal is real, the Fourier transform is even, so no information is lost). This is because the frequency response for physically realizable systems changes slowly as a function of frequency. Plotting on a log-scale compresses this information horizontally so that we can see how a wide range of frequency content is scaled. When plotting the magnitude spectrum it is also common to make the ordinate (vertical / gain axis) to be in decibels (dB). This is because of Weber’s law, which states the humans perceive a doubling in strength of stimulus, when it is actually a ten-fold increase. Thus the magnitude of the frequency response in dB is <span class="math inline">\(20 \log_{10} |H(j\omega)|\)</span>. When the frequency response is plotted this particular way we get what is called a <em>Bode plot</em> (after the engineer Hendrik Wade Bode, an important figure in the development of control theory).</p>
 <p>You will likely encounter Bode plots at several points in your career, so it is important to understand them well enough to create them on your own using software and read them. Also data-sheets and other documentation for CT devices generally use a Bode plot rather than giving an explicit mathematical model of the frequency response. It is also instructive to learn how to plot them manually (which was the traditional way to do it) since it gives you insight that can help with reverse engineering a model, however we do not cover this in detail in this course. Note that we will plot the spectrum as a function of frequency in units of rad/s, but it is also common to see it plotted in units of Hz. Take care to read the horizontal axis label as mixing up the two is a common source of error.</p>
 <div class="example">
 <div class="example-header">
@@ -574,7 +584,7 @@ Solution: If the system is stable, the Fourier transform of the impulse response
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>plt.ylim(<span class="op">-</span><span class="dv">80</span>,<span class="dv">0</span>)</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>plt.grid()</span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'$</span><span class="er">\</span><span class="st">omega$ (rad/s)'</span>)</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'$|X(</span><span class="er">\</span><span class="st">omega)| dB$'</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'$|H(</span><span class="er">\</span><span class="st">omega)|$ dB'</span>)</span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Magnitude spectrum for the example frequency response.'</span>)</span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>plt.subplot(<span class="dv">3</span>,<span class="dv">1</span>,<span class="dv">3</span>)</span>
@@ -584,7 +594,7 @@ Solution: If the system is stable, the Fourier transform of the impulse response
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>plt.ylim(<span class="op">-</span><span class="fl">3.15</span>,<span class="dv">0</span>)</span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>plt.grid()</span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'$</span><span class="er">\</span><span class="st">omega$ (rad/s)'</span>)</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'$ Angle X(</span><span class="er">\</span><span class="st">omega) (rad)$'</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Angle $H(</span><span class="er">\</span><span class="st">omega)$ (rad)'</span>)</span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Phase spectrum for the example frequency response.'</span>)</span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
@@ -619,9 +629,147 @@ Figure&nbsp;18.1: Magnitude and phase spectrum for the example.
 </section>
 <section id="ctfr-of-first-and-second-order-systems" class="level2" data-number="18.4">
 <h2 data-number="18.4" class="anchored" data-anchor-id="ctfr-of-first-and-second-order-systems"><span class="header-section-number">18.4</span> CTFR of first and second order systems</h2>
-<p>TODO</p>
+<p>Since first-order and second-order systems form the building blocks of larger systems, it is useful to examine their frequency response in some detail.</p>
+<section id="first-order-frequency-response" class="level3" data-number="18.4.1">
+<h3 data-number="18.4.1" class="anchored" data-anchor-id="first-order-frequency-response"><span class="header-section-number">18.4.1</span> First-order frequency response</h3>
+<p>A general first-order system, with overall real gain <span class="math inline">\(k\)</span>, a single pole <span class="math inline">\(-p\)</span>, and no zeros, has a transfer function</p>
+<p><span class="math display">\[
+H(s) = \frac{K}{s+p}
+\]</span></p>
+<p>If <span class="math inline">\(\text{Re}(p) &gt; 0\)</span> then the system is stable and has a frequency response</p>
+<p><span class="math display">\[
+H(j\omega) = \frac{K}{j\omega+p}
+\]</span></p>
+<p>with magnitude</p>
+<p><span class="math display">\[
+\left|H(j\omega)\right| = \frac{|K|}{|j\omega+p|} = \frac{|K|}{\sqrt{\left(\omega +  \text{Im}(p)\right)^2 + \text{Re}(p)^2}}
+\]</span></p>
+<p>and phase</p>
+<p><span class="math display">\[
+\angle H(j\omega) = \angle K - \angle (j\omega+p) = 0 - \tan^{-1}\frac{\omega + \text{Im}(p)}{ \text{Re}(p) }
+\]</span></p>
+<p>In practice the pole is real, so that</p>
+<p><span class="math display">\[
+\left|H(j\omega)\right| = \frac{|K|}{\sqrt{\omega^2 + p^2}}
+\]</span></p>
+<p>and phase</p>
+<p><span class="math display">\[
+\angle H(j\omega) = - \tan^{-1}\frac{\omega}{p}
+\]</span></p>
+<div class="example">
+<div class="example-header">
+<p>Example</p>
+</div>
+<div class="example-container">
+<p>Consider the first=order system with frequency response</p>
+<p><span class="math display">\[
+H(j\omega) = \frac{100}{j\omega+100}
+\]</span></p>
+<p>It has a Bode plot</p>
+<div id="cell-fig-18-example2" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-18-example2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="See Caption.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-18-example2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="18-ct-fr_files/figure-html/fig-18-example2-output-1.png" alt="See Caption." width="660" height="467" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-18-example2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.2: Magnitude and phase spectrum for the example.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>A general first-order system, with overall gain <span class="math inline">\(k\)</span>, a single pole <span class="math inline">\(-p\)</span>, and a zero at <span class="math inline">\(-a\)</span>, has a transfer function</p>
+<p><span class="math display">\[
+H(s) = \frac{K(s+a)}{s+p}
+\]</span></p>
+<p>To simplify matters, and since it is the practical case, let <span class="math inline">\(a\)</span> and <span class="math inline">\(p\)</span> be real. Then if <span class="math inline">\(p &gt; 0\)</span> the system is stable and has a frequency response</p>
+<p><span class="math display">\[
+H(j\omega) = \frac{K(j\omega+a)}{j\omega+p}
+\]</span></p>
+<p>with magnitude</p>
+<p><span class="math display">\[
+\left|H(j\omega)\right| = \frac{|K||j\omega+a|}{|j\omega+p|} =  \frac{|K|\sqrt{\omega^2 + a^2}}{\sqrt{\omega^2 + p^2}}
+\]</span></p>
+<p>and phase</p>
+<p><span class="math display">\[
+\angle H(j\omega) = \tan^{-1}\frac{\omega}{a} - \tan^{-1}\frac{\omega}{p}
+\]</span></p>
+<div class="example">
+<div class="example-header">
+<p>Example</p>
+</div>
+<div class="example-container">
+<p>Consider the first-order system with frequency response</p>
+<p><span class="math display">\[
+H(j\omega) = \frac{10(j\omega+10)}{j\omega+100}
+\]</span></p>
+<p>It has a Bode plot</p>
+<div id="cell-fig-18-example3" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div id="fig-18-example3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="See Caption.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-18-example3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="18-ct-fr_files/figure-html/fig-18-example3-output-1.png" alt="See Caption." width="660" height="467" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-18-example3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.3: Magnitude and phase spectrum for the example.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="second-order-frequency-response" class="level3" data-number="18.4.2">
+<h3 data-number="18.4.2" class="anchored" data-anchor-id="second-order-frequency-response"><span class="header-section-number">18.4.2</span> Second-order frequency response</h3>
+<p>There are several possible forms for a second order system depending on the location of the poles, and the number and location of zeros. Here we will focus only on one to illustrate the behavior. Others will appear on our discussion of practical CT filters.</p>
+<p>A general second-order system, with unity gain, two complex conjugate poles <span class="math inline">\(-p, -p^*\)</span>, and no zeros, has a transfer function</p>
+<p><span class="math display">\[
+H(s) = \frac{|p|^2}{(s+p)(s+p^*)} = \frac{\omega_0^2}{s^2 + 2\eta\omega_0 s + \omega_0^2}
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\omega_0\)</span> is the natural frequency, <span class="math inline">\(\omega_0^2 = |p|^2\)</span></li>
+<li><span class="math inline">\(\eta\)</span> is the damping ratio (<span class="math inline">\(\eta &gt; 1\)</span> over-damped, <span class="math inline">\(\eta &lt; 1\)</span> under-damped, <span class="math inline">\(\eta = 1\)</span> critically damped), <span class="math inline">\(2\eta\omega_0 = \text{Re}(p)\)</span></li>
+<li>Q factor <span class="math inline">\(Q=\frac{1}{2\eta}\)</span></li>
+</ul>
+<p>If <span class="math inline">\(\text{Re}(p) &gt; 0\)</span> then the system is stable and the frequency response exists with magnitude in dB</p>
+<p><span class="math display">\[
+    20\log_{10}|H(j\omega)| = -10\log_{10}\left\{ \left[1-\left(\frac{\omega}{\omega_0}\right)^2\right] + \left[2\eta \left(\frac{\omega}{\omega_0}\right)\right]^2\right\}
+\]</span></p>
+<div class="example">
+<div class="example-header">
+<p>Example</p>
+</div>
+<div class="example-container">
+<p>Consider the critically-damped, second-order system with frequency response</p>
+<p><span class="math display">\[
+H(j\omega) = \frac{100}{100 - \omega^2 + j20\omega}
+\]</span></p>
+<p>It has a Bode plot</p>
+<div id="cell-fig-18-example4" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div id="fig-18-example4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="See Caption.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-18-example4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="18-ct-fr_files/figure-html/fig-18-example4-output-1.png" alt="See Caption." width="660" height="467" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-18-example4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.4: Magnitude and phase spectrum for the example.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

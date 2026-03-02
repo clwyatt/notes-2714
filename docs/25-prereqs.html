@@ -333,8 +333,14 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./27-deep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Deeper Dives into Particular Topics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./image-descriptions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Detailed Image Descriptions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Detailed Image Descriptions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -400,8 +406,6 @@ window.Quarto = {
   <li><a href="#digital-systems" id="toc-digital-systems" class="nav-link" data-scroll-target="#digital-systems"><span class="header-section-number">A.8</span> Digital Systems</a>
   <ul class="collapse">
   <li><a href="#binary-representation-of-integers-vs-floating-point" id="toc-binary-representation-of-integers-vs-floating-point" class="nav-link" data-scroll-target="#binary-representation-of-integers-vs-floating-point">Binary Representation of Integers vs Floating Point</a></li>
-  <li><a href="#shift-registers" id="toc-shift-registers" class="nav-link" data-scroll-target="#shift-registers">shift registers</a></li>
-  <li><a href="#adders-and-multipliers" id="toc-adders-and-multipliers" class="nav-link" data-scroll-target="#adders-and-multipliers">adders and multipliers</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -516,7 +520,7 @@ j\cdot z = e^{j\tfrac{\pi}{2}}\cdot |z|\cdot e^{j\angle z} = |z|\cdot e^{j(\angl
 \frac{1}{j}\cdot z = e^{-j\tfrac{\pi}{2}}\cdot |z|\cdot e^{j\angle z} = |z|\cdot e^{j(\angle z - \tfrac{\pi}{2})}
 \]</span></li>
 </ul>
-<p>A related expression that will be very useful to us is <em>Eulers formula</em>: <span class="math inline">\(e^{j\theta} = \cos(\theta) + j\sin(\theta)\)</span>. From this we can derive the relations: <span class="math display">\[
+<p>A related expression that will be very useful to us is <em>Euler’s formula</em>: <span class="math inline">\(e^{j\theta} = \cos(\theta) + j\sin(\theta)\)</span>. From this we can derive the relations: <span class="math display">\[
 \cos(\theta) = \frac{1}{2} e^{j\theta} + \frac{1}{2} e^{-j\theta}
 \]</span> <span class="math display">\[
 \sin(\theta) = \frac{1}{2j} e^{j\theta} - \frac{1}{2j} e^{-j\theta}
@@ -914,13 +918,13 @@ y(t) = e^{-t}\left(C_1 + C_2t\right)
 <h2 data-number="A.7" class="anchored" data-anchor-id="programming"><span class="header-section-number">A.7</span> Programming</h2>
 <p>ECE 2514 is required for the ability to model and simulate physical systems using computational tools, and basic programming ability.</p>
 <ul>
-<li>Matlab for general computation and plotting</li>
+<li>Matlab and/or Python for general computation and plotting</li>
 <li>C++ (a small subset) for implementing digital filters</li>
 </ul>
 <p>For general computation we don’t require Matlab and Mathematica, Python, or Julia work as well. Matlab is required for access to filter design functionality using the signal processing toolbox, although Python with the SciPy.signal library provides similar functionality.</p>
 <section id="plotting-and-visualization" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="plotting-and-visualization">Plotting and Visualization</h3>
-<p>We assume you can plot real and complex functions using Matlab/Python/Julia/Mathematica, label axes appropriately, and generate readable graphics for inclusion in problem set solutions and the project report.</p>
+<p>We assume you can plot real and complex functions using Matlab/Python/Julia/Mathematica, label axes appropriately, and generate readable graphics for inclusion in problem set solutions and the lab reports. Several examples are provided in the notes.</p>
 </section>
 </section>
 <section id="digital-systems" class="level2" data-number="A.8">
@@ -928,15 +932,50 @@ y(t) = e^{-t}\left(C_1 + C_2t\right)
 <p>ECE 2544 is required for for knowledge of digital signal representation and the analysis and construction of circuits containing combinatorial and sequential logic.</p>
 <section id="binary-representation-of-integers-vs-floating-point" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="binary-representation-of-integers-vs-floating-point">Binary Representation of Integers vs Floating Point</h3>
-<p>TODO</p>
-</section>
-<section id="shift-registers" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="shift-registers">shift registers</h3>
-<p>TODO</p>
-</section>
-<section id="adders-and-multipliers" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="adders-and-multipliers">adders and multipliers</h3>
-<p>TODO</p>
+<p>Given a value <span class="math inline">\(x\)</span>, the fixed-point representation is</p>
+<p><span class="math display">\[
+x = (b_{-A}, b_{-A+1}, \ldots, b_{-1}, b_0, b_1, \ldots, b_B)_r
+\]</span> where <span class="math inline">\(r\)</span> is the radix and <span class="math inline">\(b_i\in[0,(r-1)]\)</span> is a digit.</p>
+<p><span class="math display">\[
+x = \sum\limits_{i = -A}^B b_i\, r^{-i}
+\]</span></p>
+<p>We are interested in base 2 (<span class="math inline">\(r=2\)</span>) where digits <span class="math inline">\((0,1)\)</span> are called bits.</p>
+<ul>
+<li><span class="math inline">\(b_{-A}\)</span> is the most-significant bit (MSB)</li>
+<li><span class="math inline">\(b_{B}\)</span> is the least-significant bit (LSB)</li>
+</ul>
+<p>The location of the point is implied. Unsigned N-bit numbers where <span class="math inline">\(A = N-1\)</span> and <span class="math inline">\(B = 0\)</span> can store positive integers <span class="math inline">\([0,2^N-1]\)</span></p>
+<p>In digital systems our values are often less than 1 in magnitude, thus we generally use the fractional format where <span class="math inline">\(A = 0\)</span>, <span class="math inline">\(B=N-1\)</span></p>
+<p><span class="math display">\[
+x = 2^A \sum\limits_{i = 0}^{N-1} b_i\, 2^{-i}
+\]</span> and assume <span class="math inline">\(2^A = 1\)</span>. This is called the Q1.n format.</p>
+<p>In general the Qm.n format uses m bits for the integer part and n bits for the fractional part. When multiplying and adding numbers the formats need to match. To convert between formats use the shifting operators (&lt;&lt; and &gt;&gt;) in C.</p>
+<p>There are multiple ways to represent negative numbers in fixed-point.</p>
+<ul>
+<li>sign magnitude <span class="math display">\[
+x \geq 0 \qquad (0.b_1,b_2,\ldots,b_B)_2
+\]</span> <span class="math display">\[
+x &lt; 0 \qquad (1.b_1,b_2,\ldots,b_B)_2
+\]</span></li>
+<li>ones-complement <span class="math display">\[
+x &lt; 0 \qquad (1.\bar{b}_1,\bar{b}_2,\ldots,\bar{b}_B)_2
+\]</span> <span class="math display">\[
+x \geq 0 \qquad \text{bitwise complement}
+\]</span></li>
+<li>twos-complement <span class="math display">\[
+x &lt; 0 \qquad (1.\bar{b}_1,\bar{b}_2,\ldots,\bar{b}_B)_2 + (0.0,0,0,\ldots,1)_2  
+\]</span> modulo-2 and ignore the carry.</li>
+</ul>
+<p>Most ALUs, including those in general purpose CPUs and digital signal processors, use twos-complement.</p>
+<p>The alternative to fractional fixed-point arithmetic is floating point. In fixed point the resolution is fixed, and the distance between numbers is</p>
+<p><span class="math display">\[
+\Delta = \frac{x_{max} - x_{min}}{2^N}
+\]</span></p>
+<p>Floating point representations increase the dynamic range at cost of varying resolution and significant hardware complexity</p>
+<p><span class="math display">\[
+x = M\cdot2^E
+\]</span> where <span class="math inline">\(M\)</span> is a sign-magnitude fraction and <span class="math inline">\(E\)</span> is a signed integer.</p>
+<p>There are many floating-point formats (number of bits for M and E, how to handle <span class="math inline">\(0,\infty\)</span>, NAN etc), but IEEE 754 is a widespread standard. Using floating point is a cost/performance trade-off. Using fixed point allows for a faster sampling rate for real-time systems compared to floating-point, but introduces signal quantization and coefficient quantization errors, as well as arithmetic errors, e.g.&nbsp;round-off, truncation, overflow, and underflow errors.</p>
 
 
 </section>
