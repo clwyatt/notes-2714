@@ -8,7 +8,7 @@ variables conveying information about a physical (or virtual) phenomena.
 A *system* may respond to signals to produce other signals, or produce
 signals directly.
 
-![A block diagram representing a system.](figures/fig1_1){fig-align="center" fig-alt="Diagram showing how the input of a sytem is related to the output."}
+![A block diagram representing a system.](figures/fig1_1){fig-align="center" fig-alt="Diagram showing how the input of a system is related to the output."}
 
 This course is about the mathematical models and related techniques for
 the design and understanding of systems as signal transformations. We
@@ -87,7 +87,7 @@ Example
 **Communications.** Consider a wireless sensor, that needs to transmit to a
 base station, e.g. a wireless mic system.
 
-![Diagram illustrating a wireless transmitter and reciever.](figures/fig1_4){fig-align="center" fig-alt="Diagram illustrating a wireless transmitter and reciever."}
+![Diagram illustrating a wireless transmitter and receiver.](figures/fig1_4){fig-align="center" fig-alt="Diagram illustrating a wireless transmitter and receiver."}
 
 How should the signal be processed so it can be transmitted? How should
 the received signal be processed?
