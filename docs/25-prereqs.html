@@ -379,6 +379,7 @@ window.Quarto = {
   <li><a href="#algebra" id="toc-algebra" class="nav-link" data-scroll-target="#algebra"><span class="header-section-number">A.3</span> Algebra</a>
   <ul class="collapse">
   <li><a href="#solving-a-simple-system-of-trigonometric-equations" id="toc-solving-a-simple-system-of-trigonometric-equations" class="nav-link" data-scroll-target="#solving-a-simple-system-of-trigonometric-equations">Solving a simple system of trigonometric equations</a></li>
+  <li><a href="#partial-fraction-expansion-of-rational-complex-functions" id="toc-partial-fraction-expansion-of-rational-complex-functions" class="nav-link" data-scroll-target="#partial-fraction-expansion-of-rational-complex-functions"><span class="header-section-number">A.3.1</span> Partial Fraction Expansion of Rational Complex Functions</a></li>
   </ul></li>
   <li><a href="#calculus" id="toc-calculus" class="nav-link" data-scroll-target="#calculus"><span class="header-section-number">A.4</span> Calculus</a>
   <ul class="collapse">
@@ -627,6 +628,137 @@ x \cos(B + y) = x \cos(B)\cos(y) - x \sin(B)\sin(y) = C
 y = \arctan\left(\frac{\frac{C}{A}-\cos(B)}{-\sin(B)}\right)
 \]</span> Then we can substitute back to get <span class="math inline">\(x\)</span>: <span class="math display">\[
 x = \frac{A}{\cos(y)}
+\]</span></p>
+</section>
+<section id="partial-fraction-expansion-of-rational-complex-functions" class="level3" data-number="A.3.1">
+<h3 data-number="A.3.1" class="anchored" data-anchor-id="partial-fraction-expansion-of-rational-complex-functions"><span class="header-section-number">A.3.1</span> Partial Fraction Expansion of Rational Complex Functions</h3>
+<p>In several places (Eigenfunctions and Fourier transforms) we will need to manipulate <em>complex rational functions</em>, a ratio of polynomials in a complex variable <span class="math inline">\(s\)</span>. The general case can be written as</p>
+<p><span class="math display">\[
+f(s) = \frac{\sum\limits_{k=0}^M b_k s^k}{\sum\limits_{k=0}^N a_k s^k} \equiv \frac{P(s)}{Q(s)}
+\]</span></p>
+<ul>
+<li>If <span class="math inline">\(M &lt; N\)</span> the ratio is said to be .</li>
+<li>If <span class="math inline">\(M \leq N\)</span> the ratio is .</li>
+<li>If <span class="math inline">\(M &gt; N\)</span> the ratio is .</li>
+</ul>
+<p>Example: <span class="math inline">\(M = 2, N=3\)</span></p>
+<p><span class="math display">\[
+f(s) = \frac{b_0 + b_1 s + b_2 s^2}{a_0 + a_1 s + a_2 s^2 + a_3 s^3}
+\]</span> is a strictly proper rational function.</p>
+<p>The roots of the denominator polynomial <span class="math inline">\(Q(s)\)</span> are the singularities of <span class="math inline">\(f\)</span>.</p>
+<p>We will often be interested in writing rational functions as a <em>partial fraction expansion</em> of the denominator factors. A ratio of polynomials that is improper can be written as the sum of a polynomial and a strictly proper rational function. Example</p>
+<p><span class="math display">\[
+f(s) = \frac{2s^3 + 9s^2 + 11s + 2}{s^2 + 4s + 3} = (2s+1) + \frac{s-1}{s^2 + 4s + 3}
+\]</span></p>
+<p>Once a rational function is proper we can expand it in terms of the factors of <span class="math inline">\(Q(s)\)</span>. Example</p>
+<p><span class="math display">\[
+f(s) = \frac{1}{s^2 + 3s +2} = \frac{1}{(s+1)(s+2)} = \frac{A}{s+1} + \frac{B}{s+2}
+\]</span></p>
+<p>To find <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> we can “clear” the fractions</p>
+<p><span class="math display">\[
+\frac{A}{s+1} + \frac{B}{s+2} = \frac{1}{(s+1)(s+2)} = \frac{A(s+2) + B(s+1)}{(s+1)(s+2)}
+\]</span> which gives the equation for the numerator <span class="math display">\[
+A(s+2) + B(s+1) = 1 + 0s
+\]</span> which requires <span class="math inline">\(A = 1\)</span> and <span class="math inline">\(B = -1\)</span>, so that <span class="math display">\[
+f(s) = \frac{1}{s+1} + \frac{-1}{s+2}
+\]</span></p>
+<p>Clearing fractions can be tedious with higher order systems. A shortcut is to use the Heaviside “cover-up” method, or finding the <em>residues</em>.</p>
+<p><strong>Case 1:</strong> non-repeated singularities <span class="math display">\[
+f(s) = \frac{P(s)}{(s-\alpha_1)(s-\alpha_2)\cdots (s-\alpha_N)}
+\]</span> where <span class="math inline">\(\alpha_i\)</span> are the distinct singularities (roots of <span class="math inline">\(Q(s)\)</span>). Then <span class="math display">\[
+f(s) = \frac{K_1}{s-\alpha_1} + \frac{K_1}{s-\alpha_1} + \cdots + \frac{K_N}{s-\alpha_N}
+\]</span></p>
+<p>To find the <span class="math inline">\(K_i\)</span> values we multiply through by that term (<span class="math inline">\(s-\alpha_i\)</span>) and evaluate the result when <span class="math inline">\(s = \alpha_i\)</span> <span class="math display">\[
+K_i = \left. (s-\alpha_i)f(s) \right|_{s = \alpha_i}
+\]</span></p>
+<p>Example:</p>
+<p><span class="math display">\[
+f(s) = \frac{s^2 + 2s + 7}{(s+1)(s-3)(s+5)} = \frac{K_1}{s+1} + \frac{K_2}{s-3} + \frac{K_3}{s+5}
+\]</span></p>
+<p>We note that <span class="math inline">\(M = 2\)</span> and <span class="math inline">\(N = 3\)</span> so that the function is strictly proper. To find the constants</p>
+<p><span class="math display">\[
+K_1 = \left. \frac{s^2 + 2s + 7}{(s-3)(s+5)} \right|_{s = -1} = -\frac{3}{8}
+\]</span></p>
+<p><span class="math display">\[
+K_2 = \left. \frac{s^2 + 2s + 7}{(s+1)(s+5)} \right|_{s = 3} = \frac{11}{16}
+\]</span></p>
+<p><span class="math display">\[
+K_3 = \left. \frac{s^2 + 2s + 7}{(s+1)(s-3)} \right|_{s = -5} = \frac{11}{16}
+\]</span></p>
+<p>This works even if the roots are complex. For example:</p>
+<p><span class="math display">\[
+f(s) = \frac{1}{(s + 1 + j)(s + 1 -j)} = \frac{K_1}{s + 1 + j} + \frac{K_2}{s + 1 -j}
+\]</span></p>
+<p><span class="math display">\[
+K_1 = \left. \frac{1}{s + 1 - j} \right|_{s = -1-j} = -\frac{1}{2j}
+\]</span></p>
+<p><span class="math display">\[
+K_2 = \left. \frac{1}{s + 1 + j} \right|_{s = -1+j} = \frac{1}{2j}
+\]</span></p>
+<p><strong>Case 2:</strong> However we will often want to avoid working with complex roots directly. Another approach is to combine them into a quadratic term. Here is an example:</p>
+<p><span class="math display">\[
+f(s) = \frac{s+2}{s^3 + 3s^2 + 4s + 2} = \frac{s+2}{(s+1)(s+1 +j)(s +1 -j)} = \frac{s+2}{(s+1)(s^2 +2s + 2)} = \frac{A}{s+1} + \frac{Bs + C}{s^2 + 2s + 2}
+\]</span></p>
+<p>To find <span class="math inline">\(A\)</span> we use the same residue method</p>
+<p><span class="math display">\[
+A = \left. \frac{s+2}{s^2 + 2s + 2} \right|_{s = -1} = 1
+\]</span></p>
+<p>To find <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> we can clear fractions or use another shortcut. To find <span class="math inline">\(C\)</span>, let <span class="math inline">\(s = 0\)</span>. We get</p>
+<p><span class="math display">\[
+\frac{A}{1} + \frac{C}{2} = 1
+\]</span> which implies that <span class="math inline">\(C = 0\)</span>. To find <span class="math inline">\(B\)</span> multiply through by <span class="math inline">\(s\)</span> and let <span class="math inline">\(s\rightarrow \infty\)</span>.</p>
+<p><span class="math display">\[
+\frac{As}{s+1} + \frac{Bs^2 + Cs}{s^2 + 2s + 2} = \frac{s^2 + 2s}{s^3 + 3s^2 + 4s + 2}
+\]</span></p>
+<p>In the first term divide top and bottom by <span class="math inline">\(s\)</span>, in the second term by <span class="math inline">\(s^2\)</span>, and on the right-hand side by <span class="math inline">\(s^3\)</span>:</p>
+<p><span class="math display">\[
+\frac{A}{1+s^{-1}} + \frac{B + Cs^{-1}}{1 + 2s^{-1} + 2s^{-2}} = \frac{s^{-1} + 2s^{-2}}{1 + 3s^{-1} + 4s^{-2} + 2s^{-3}}
+\]</span></p>
+<p>Now let <span class="math inline">\(s\rightarrow \infty\)</span>. We get</p>
+<p><span class="math display">\[
+\frac{A}{1} + \frac{B}{1} = \frac{0}{1} = 0
+\]</span> which implies <span class="math inline">\(B = -1\)</span>.</p>
+<p>Or you can just clear the fractions and substitute for <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span>.</p>
+<p><span class="math display">\[\begin{align}
+  As^2 + 2As + 2A + Bs^2 + Cs + Bs + C &amp;= s+2\\
+  (A+B)s^2 + (2A + B + c)s + 2A +C = s+2\\
+\end{align}\]</span> We only need one equation, so lets use <span class="math inline">\(2A + B + C = 1\)</span>. Solving for <span class="math inline">\(B\)</span> and substituting for <span class="math inline">\(A.C\)</span> gives <span class="math inline">\(B = -1\)</span> as above.</p>
+<p>Thus the final result is</p>
+<p><span class="math display">\[
+f(s) = \frac{1}{s+1} + \frac{-s}{s^2 + 2s + 2}
+\]</span></p>
+<p><strong>Case 3:</strong> One other complication is when we have repeated roots (a root <span class="math inline">\(\lambda\)</span>, repeated <span class="math inline">\(r &gt; 1\)</span> times).</p>
+<p><span class="math display">\[
+f(s) \frac{P(s)}{(s-\lambda)^r\, (s-\alpha_1)(s-\alpha_2)\cdots(s-\alpha_{N-r})}
+\]</span>4</p>
+<p>To handle this case we expand the ratio as</p>
+<p><span class="math display">\[
+f(s) = \frac{a_0}{(s-\lambda)^r} + \frac{a_1}{(s-\lambda)^{r-1}} + \cdots + \frac{a_{r-1}}{s-\lambda} + \frac{K_1}{s-\alpha_1} + + \frac{K_2}{s-\alpha_2} + \cdots + + \frac{K_{N-r}}{s-\alpha_{N-r}}
+\]</span></p>
+<p>The <span class="math inline">\(K_i\)</span> values are determined using the same residue method as before. The <span class="math inline">\(a_i\)</span> values are found using a variation on the residue method:</p>
+<p><span class="math display">\[
+a_i = \left. \frac{1}{i!}\frac{d^i}{ds^i}[(s-\lambda)^r f(s)] \right|_{s = \lambda}
+\]</span></p>
+<p>That is rather complicated so lets look at an example. Find the partial fraction expansion of</p>
+<p><span class="math display">\[
+f(s) = \frac{s+3}{(s+1)^2(s+2)}
+\]</span></p>
+<p>Using the pattern above we expand the terms as</p>
+<p><span class="math display">\[
+f(s) = \frac{K_1}{s+2} + \frac{a_0}{(s+1)^2} + \frac{a_1}{s+1}
+\]</span> then find the residues</p>
+<p><span class="math display">\[
+K_1 = \left. \frac{s+3}{(s+1)^2} \right|_{s = -2} = 1
+\]</span></p>
+<p><span class="math display">\[
+a_0 = \left. \frac{1}{0!}\frac{d^0}{ds^0}\left[\frac{s+3}{s+2}\right] \right|_{s = -1} = 2
+\]</span></p>
+<p><span class="math display">\[
+a_1 = \left. \frac{1}{1!}\frac{d}{ds}\left[\frac{s+3}{s+2}\right] \right|_{s = -1} = \left. \frac{(s+2)(1) - (s+3)(1)}{(s+2)^2} \right|_{s = -1} = -1
+\]</span></p>
+<p>Thus the result is</p>
+<p><span class="math display">\[
+f(s) = \frac{1}{s+2} + \frac{2}{(s+1)^2} + \frac{-1}{s+1}
 \]</span></p>
 </section>
 </section>
