@@ -13,7 +13,7 @@ Since the domain $\mathbb{Z}$ is usually interpreted as a time index, we will st
 As with CT signals, we mathematically model DT signals by combining elementary/primitive functions, for example:  
 
 * polynomials: $x[n] = n$, $x[n] = n^2$, etc.
-* transendental functions: $x[n] = e^n$, $x[n] = \sin(n)$, $x[n] = \cos(n)$, etc.
+* transcendental functions: $x[n] = e^n$, $x[n] = \sin(n)$, $x[n] = \cos(n)$, etc.
 * piecewise functions, e.g.
   $$
   x[n] = \left\{  \begin{array}{cl}
@@ -32,7 +32,7 @@ The DT counterpart of the CT step function is the *DT Unit Step*,
 $u[n]$: $$u[n] = \left\{  \begin{array}{cl}
     0 & n < 0\\
     1 & n \geq 0\\
-  \end{array}\right.$$ Note, there are not continuity issues at $n=0$ as
+  \end{array}\right.$$ Note, there are no continuity issues at $n=0$ as
 DT functions have discrete domains.
 
 ::::
@@ -44,7 +44,7 @@ Example
 ::::
 ::::{.example-container}
 A *sampled* signal modeling the air pressure of a specific tone, sampled
-at 8kHz, might be
+at 8 kHz, might be
 $$x[n] = \sin\left(2\pi (261.6) \tfrac{1}{8000} n\right)$$ Such DT
 signals are commonly used in digital music generation, storage, and
 playback.
@@ -62,7 +62,7 @@ Example
 Similarly, the sampled chord \"G\", an additive mixture of tones at G,
 B, and D and might be modeled as
 $$x[n] = \sin\left(2\pi (392) \tfrac{1}{8000} n\right) + \sin\left(2\pi (494) \tfrac{1}{8000} n\right) + \sin\left(2\pi (293) \tfrac{1}{8000} n\right)$$
-again sampled at 8kHz. This example shows we can use addition to
+again sampled at 8 kHz. This example shows we can use addition to
 build-up signals to approximate real signals of interest.
 ::::
 :::
