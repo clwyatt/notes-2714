@@ -12,7 +12,7 @@ In order to reason about signals mathematically we need a representation or *mod
 $$
 f: A \rightarrow B
 $$
-where $A$ is a set called the *domain* and $B$ is a set called the *range*.
+where $A$ is a set called the *domain* and $B$ is a set called the *co-domain*.
 
 The most basic classification of signals depends on the sets that makeup the domain and co-domain. We will be interested in two versions of the domain, the reals denoted $\mathbb{R}$ and the integers denoted $\mathbb{Z}$. We will be interested in two versions of the co-domain, the reals $\mathbb{R}$ and the set of complex numbers $\mathbb{C}$.
 
