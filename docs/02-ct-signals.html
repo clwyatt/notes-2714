@@ -408,13 +408,7 @@ window.Quarto = {
   <li><a href="#harmonics" id="toc-harmonics" class="nav-link" data-scroll-target="#harmonics"><span class="header-section-number">2.6.3</span> Harmonics</a></li>
   <li><a href="#geometric-interpretation-of-the-complex-exponential" id="toc-geometric-interpretation-of-the-complex-exponential" class="nav-link" data-scroll-target="#geometric-interpretation-of-the-complex-exponential"><span class="header-section-number">2.6.4</span> Geometric interpretation of the Complex Exponential</a></li>
   </ul></li>
-  <li><a href="#example-problems" id="toc-example-problems" class="nav-link" data-scroll-target="#example-problems"><span class="header-section-number">2.7</span> Example Problems</a>
-  <ul class="collapse">
-  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><span class="header-section-number">2.7.1</span> </a></li>
-  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1"><span class="header-section-number">2.7.2</span> </a></li>
-  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2"><span class="header-section-number">2.7.3</span> </a></li>
-  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3"><span class="header-section-number">2.7.4</span> </a></li>
-  </ul></li>
+  <li><a href="#example-problems" id="toc-example-problems" class="nav-link" data-scroll-target="#example-problems"><span class="header-section-number">2.7</span> Example Problems</a></li>
   </ul>
 </nav>
     </div>
@@ -526,7 +520,7 @@ x[n] = e^{j\omega n} = \cos(\omega n) + j\sin(\omega n)
 </div>
 <div class="example-container">
 <p><strong>Modeling a Switch:</strong> Consider a mathematical model of a switch, which moves positions at time <span class="math inline">\(t = 0\)</span>.</p>
-<div id="fig-spst-switch" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram showing a single pole, single throw switch connected to a unit DC source." data-fig-align="center">
+<div id="fig-spst-switch" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram showing a single pole, single throw switch connected to a unit DC source.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spst-switch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/fig2_1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Diagram showing a single pole, single throw switch connected to a unit DC source.">
@@ -544,7 +538,7 @@ u(t) = \left\{  \begin{array}{cl}
       \end{array}\right.
 \]</span> so a mathematical model of the switch circuit above would be <span class="math inline">\(x(t) = V u(t)\)</span>.</p>
 <p>Note: some texts define the step function at <span class="math inline">\(t=0\)</span> to be <span class="math inline">\(1\)</span> or <span class="math inline">\(\frac{1}{2}\)</span>. It is typically plotted like so:</p>
-<div id="fig-step-function" class="quarto-float quarto-figure quarto-figure-center anchored" alt="plot showing a unit step function. See caption." data-fig-align="center">
+<div id="fig-step-function" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="plot showing a unit step function. See caption.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-step-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/fig2_2.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="plot showing a unit step function. See caption.">
@@ -716,7 +710,7 @@ x(t) = x_e(t) + x_o(t)
 \end{array}
 \right.
 \]</span> which we draw as a vertical arrow in plots:</p>
-<div id="fig-delta-function" class="quarto-float quarto-figure quarto-figure-center anchored" alt="vertical arrow centered at time origin" data-fig-align="center">
+<div id="fig-delta-function" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="vertical arrow centered at time origin">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-delta-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/fig2_3.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="vertical arrow centered at time origin">
@@ -765,7 +759,7 @@ p(t) = u(t) - u(t-\epsilon)
 x(t) = C\, e^{a t}
 \]</span> where the parameters <span class="math inline">\(C, a \in \mathbb{C}\)</span> in general.</p>
 <p>When <span class="math inline">\(C\)</span> and <span class="math inline">\(a\)</span> are both real (<span class="math inline">\(\Im(C) = \Im(a) = 0\)</span>), we have the familiar exponential. When <span class="math inline">\(a &gt; 0\)</span> and <span class="math inline">\(C &gt; 0\)</span>, <span class="math inline">\(x(t) = C e^{a t}\)</span> looks like:</p>
-<div id="fig-real-pos-exp" class="quarto-float quarto-figure quarto-figure-center anchored" alt="plot. refer to caption." data-fig-align="center">
+<div id="fig-real-pos-exp" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="plot. refer to caption.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-real-pos-exp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/fig2_4.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="plot. refer to caption.">
@@ -776,7 +770,7 @@ Figure&nbsp;2.6: Plot of the expoential function with real, positive parameter.
 </figure>
 </div>
 <p>When <span class="math inline">\(a &lt; 0\)</span> and <span class="math inline">\(C &gt; 0\)</span>, <span class="math inline">\(x(t) = C e^{a t}\)</span> looks like:</p>
-<div id="fig-real-neg-exp" class="quarto-float quarto-figure quarto-figure-center anchored" alt="plot. refer to caption." data-fig-align="center">
+<div id="fig-real-neg-exp" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="plot. refer to caption.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-real-neg-exp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/fig2_5.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="plot. refer to caption.">
@@ -909,8 +903,11 @@ Figure&nbsp;2.9: The CT complex sinusoid at a specific point in time.
 </section>
 <section id="example-problems" class="level2" data-number="2.7">
 <h2 data-number="2.7" class="anchored" data-anchor-id="example-problems"><span class="header-section-number">2.7</span> Example Problems</h2>
-<section id="section" class="level3" data-number="2.7.1">
-<h3 data-number="2.7.1" class="anchored" data-anchor-id="section"><span class="header-section-number">2.7.1</span> </h3>
+<div class="example">
+<div class="example-header">
+<p>Example</p>
+</div>
+<div class="example-container">
 <p>Consider a signal described by the function <span class="math display">\[
   x(t) = e^{-3t}\sin(10\pi t)u(t)
    \]</span></p>
@@ -959,47 +956,13 @@ Figure&nbsp;2.9: The CT complex sinusoid at a specific point in time.
 <span data-code-cell="annotated-cell-1" data-code-lines="4" data-code-annotation="3">Plot the signal</span>
 </dd>
 </dl>
-</section>
-<section id="section-1" class="level3" data-number="2.7.2">
-<h3 data-number="2.7.2" class="anchored" data-anchor-id="section-1"><span class="header-section-number">2.7.2</span> </h3>
-<p>Find a solution to the differential equation <span class="math display">\[
-  \frac{dy}{dt}(t) + 9y(t) = e^{-t}
-  \]</span> for <span class="math inline">\(t \geq 0\)</span>, when <span class="math inline">\(y(0) = 1\)</span>.</p>
-<p><strong>Solution:</strong> The homogeneous equation is <span class="math display">\[
-  \frac{dy_h}{dt}(t) + 9y_h(t) = 0
-  \]</span> with initial condition <span class="math inline">\(y_h(0) = 1\)</span>. Its solution is of the form <span class="math display">\[
-  y_h(t) = C\, e^{-9t}
-  \]</span> for constant <span class="math inline">\(C\)</span>. Using the initial condition <span class="math display">\[
-  y_h(0) = C\, e^{-0} = C = 1
-  \]</span> gives <span class="math display">\[
-  y_h(t) = e^{-9t}
-  \]</span> The particular solution is of the form <span class="math display">\[
-  y_p(t) = C_1 e^{-t} + C_2 e^{-9t}
-  \]</span> Substitution and equating coefficients gives <span class="math inline">\(C_1 = \frac{1}{8}\)</span> and <span class="math inline">\(C_2 = -\frac{1}{8}\)</span>. The total solution is the sum of the two solutions or <span class="math display">\[
-  y(t) = \frac{1}{8} e^{-t} - \frac{1}{8} e^{-9t} + e^{-9t} = \frac{1}{8} e^{-t} + \frac{7}{8} e^{-9t}
-  \]</span></p>
-</section>
-<section id="section-2" class="level3" data-number="2.7.3">
-<h3 data-number="2.7.3" class="anchored" data-anchor-id="section-2"><span class="header-section-number">2.7.3</span> </h3>
-<p>Find a solution to the differential equation <span class="math display">\[
-  \frac{dy}{dt}(t) + 9y(t) = e^{-t}
-  \]</span> for <span class="math inline">\(t \geq 0\)</span>, when <span class="math inline">\(y(0) = 1\)</span>.</p>
-<p><strong>Solution:</strong> The homogeneous equation is <span class="math display">\[
-  \frac{dy_h}{dt}(t) + 9y_h(t) = 0
-  \]</span> with initial condition <span class="math inline">\(y_h(0) = 1\)</span>. Its solution is of the form <span class="math display">\[
-  y_h(t) = C\, e^{-9t}
-  \]</span> for constant <span class="math inline">\(C\)</span>. Using the initial condition <span class="math display">\[
-  y_h(0) = C\, e^{-0} = C = 1
-  \]</span> gives <span class="math display">\[
-  y_h(t) = e^{-9t}
-  \]</span> The particular solution is of the form <span class="math display">\[
-  y_p(t) = C_1 e^{-t} + C_2 e^{-9t}
-  \]</span> Substitution and equating coefficients gives <span class="math inline">\(C_1 = \frac{1}{8}\)</span> and <span class="math inline">\(C_2 = -\frac{1}{8}\)</span>. The total solution is the sum of the two solutions or <span class="math display">\[
-  y(t) = \frac{1}{8} e^{-t} - \frac{1}{8} e^{-9t} + e^{-9t} = \frac{1}{8} e^{-t} + \frac{7}{8} e^{-9t}
-  \]</span></p>
-</section>
-<section id="section-3" class="level3" data-number="2.7.4">
-<h3 data-number="2.7.4" class="anchored" data-anchor-id="section-3"><span class="header-section-number">2.7.4</span> </h3>
+</div>
+</div>
+<div class="example">
+<div class="example-header">
+<p>Example</p>
+</div>
+<div class="example-container">
 <p>Compute the integral <span class="math display">\[
     \int\limits_{-\infty}^{\infty} e^{-t^2} \, \delta(t-10)\; dt
     \]</span> where <span class="math inline">\(\delta(t)\)</span> is the delta function.</p>
@@ -1009,9 +972,10 @@ Figure&nbsp;2.9: The CT complex sinusoid at a specific point in time.
   \]</span> for <span class="math inline">\(a &lt; t_0 &lt; b\)</span>, we get <span class="math display">\[
   \int\limits_{-\infty}^{\infty} e^{-t^2} \, \delta(t-10)\; dt = e^{-100} \approx 0
   \]</span></p>
+</div>
+</div>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

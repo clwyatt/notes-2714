@@ -405,7 +405,7 @@ window.Quarto = {
 <p>As with CT signals, we mathematically model DT signals by combining elementary/primitive functions, for example:</p>
 <ul>
 <li>polynomials: <span class="math inline">\(x[n] = n\)</span>, <span class="math inline">\(x[n] = n^2\)</span>, etc.</li>
-<li>transendental functions: <span class="math inline">\(x[n] = e^n\)</span>, <span class="math inline">\(x[n] = \sin(n)\)</span>, <span class="math inline">\(x[n] = \cos(n)\)</span>, etc.</li>
+<li>transcendental functions: <span class="math inline">\(x[n] = e^n\)</span>, <span class="math inline">\(x[n] = \sin(n)\)</span>, <span class="math inline">\(x[n] = \cos(n)\)</span>, etc.</li>
 <li>piecewise functions, e.g. <span class="math display">\[
 x[n] = \left\{  \begin{array}{cl}
 f_1[n] &amp; n &lt; 0\\
@@ -421,7 +421,7 @@ f_2[n] &amp; n \geq 0\\
 <p>The DT counterpart of the CT step function is the <em>DT Unit Step</em>, <span class="math inline">\(u[n]\)</span>: <span class="math display">\[u[n] = \left\{  \begin{array}{cl}
     0 &amp; n &lt; 0\\
     1 &amp; n \geq 0\\
-  \end{array}\right.\]</span> Note, there are not continuity issues at <span class="math inline">\(n=0\)</span> as DT functions have discrete domains.</p>
+  \end{array}\right.\]</span> Note, there are no continuity issues at <span class="math inline">\(n=0\)</span> as DT functions have discrete domains.</p>
 </div>
 </div>
 <div class="example">
@@ -429,7 +429,7 @@ f_2[n] &amp; n \geq 0\\
 <p>Example</p>
 </div>
 <div class="example-container">
-<p>A <em>sampled</em> signal modeling the air pressure of a specific tone, sampled at 8kHz, might be <span class="math display">\[x[n] = \sin\left(2\pi (261.6) \tfrac{1}{8000} n\right)\]</span> Such DT signals are commonly used in digital music generation, storage, and playback.</p>
+<p>A <em>sampled</em> signal modeling the air pressure of a specific tone, sampled at 8 kHz, might be <span class="math display">\[x[n] = \sin\left(2\pi (261.6) \tfrac{1}{8000} n\right)\]</span> Such DT signals are commonly used in digital music generation, storage, and playback.</p>
 </div>
 </div>
 <div class="example">
@@ -437,7 +437,7 @@ f_2[n] &amp; n \geq 0\\
 <p>Example</p>
 </div>
 <div class="example-container">
-<p>Similarly, the sampled chord "G", an additive mixture of tones at G, B, and D and might be modeled as <span class="math display">\[x[n] = \sin\left(2\pi (392) \tfrac{1}{8000} n\right) + \sin\left(2\pi (494) \tfrac{1}{8000} n\right) + \sin\left(2\pi (293) \tfrac{1}{8000} n\right)\]</span> again sampled at 8kHz. This example shows we can use addition to build-up signals to approximate real signals of interest.</p>
+<p>Similarly, the sampled chord "G", an additive mixture of tones at G, B, and D and might be modeled as <span class="math display">\[x[n] = \sin\left(2\pi (392) \tfrac{1}{8000} n\right) + \sin\left(2\pi (494) \tfrac{1}{8000} n\right) + \sin\left(2\pi (293) \tfrac{1}{8000} n\right)\]</span> again sampled at 8 kHz. This example shows we can use addition to build-up signals to approximate real signals of interest.</p>
 </div>
 </div>
 </section>
@@ -575,7 +575,7 @@ Figure&nbsp;3.2: DT Complex Exponential: real case, four intervals of interest.
 <li><p><span class="math inline">\(\phi\)</span> is called the phase shift</p></li>
 <li><p><span class="math inline">\(\omega_0\)</span> is now in radians (assuming <span class="math inline">\(n\)</span> is dimensionless)</p></li>
 </ul>
-<div id="09a0b453" class="cell" data-execution_count="3">
+<div id="637e4ff3" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -586,7 +586,7 @@ Figure&nbsp;3.2: DT Complex Exponential: real case, four intervals of interest.
 </div>
 <p>For CT sinusoids as <span class="math inline">\(\omega_0\)</span> increases the signal oscillates faster and faster. However for DT sinusoids there is a "fastest" oscillation.</p>
 <p><span class="math display">\[e^{j\omega_0 n}\rvert_{\omega_0 = \pi} = e^{j\pi n} = (-1)^n\]</span></p>
-<div id="32918b9c" class="cell" data-execution_count="4">
+<div id="45bcdf70" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">

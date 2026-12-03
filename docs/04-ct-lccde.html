@@ -367,6 +367,7 @@ window.Quarto = {
   <li><a href="#second-order-homogeneous-lccde" id="toc-second-order-homogeneous-lccde" class="nav-link" data-scroll-target="#second-order-homogeneous-lccde"><span class="header-section-number">4.1.2</span> Second-Order Homogeneous LCCDE</a></li>
   </ul></li>
   <li><a href="#finding-the-impulse-response-of-a-system-described-by-a-lccde" id="toc-finding-the-impulse-response-of-a-system-described-by-a-lccde" class="nav-link" data-scroll-target="#finding-the-impulse-response-of-a-system-described-by-a-lccde"><span class="header-section-number">4.2</span> Finding the impulse response of a system described by a LCCDE</a></li>
+  <li><a href="#example-problems" id="toc-example-problems" class="nav-link" data-scroll-target="#example-problems"><span class="header-section-number">4.3</span> Example Problems</a></li>
   </ul>
 </nav>
     </div>
@@ -483,12 +484,30 @@ Figure&nbsp;4.1: A series RC circuit connected to a battery by a switch.
 <li><p>roots occur in complex conjugate pairs, or</p></li>
 <li><p>repeated roots.</p></li>
 </ul>
+</section>
+<section id="example-problems" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="example-problems"><span class="header-section-number">4.3</span> Example Problems</h2>
 <div class="example">
 <div class="example-header">
 <p>Example</p>
 </div>
 <div class="example-container">
-<p>Find the impulse response of the LCCDE <span class="math display">\[2\frac{dy}{dt}(t) + 2y(t) = 2x(t)\]</span> In the standard for the LCCDE is <span class="math display">\[\frac{dy}{dt}(t) + y(t) = x(t)\]</span> The characteristic equation is given by <span class="math display">\[s + 1 = 0\]</span> which has a single root <span class="math inline">\(s_1 = -1\)</span>. The solution is of the form <span class="math display">\[y_h(t) = Ce^{-t}\]</span> with the special auxillary condition <span class="math inline">\(y(0) = 1\)</span>, so that <span class="math display">\[y_h(t) = e^{-t}\]</span> Since <span class="math inline">\(P(D) = 1\)</span> and <span class="math inline">\(N = 1 \neq M = 0\)</span> the impulse response is <span class="math display">\[h(t) = \underbrace{b_N\delta(t)}_{=0} + \left[ \underbrace{P(D)}_{1}y_h(t)\right]u(t) = e^{-t}u(t)\]</span></p>
+<p>Find a solution to the differential equation <span class="math display">\[
+  \frac{dy}{dt}(t) + 9y(t) = e^{-t}
+  \]</span> for <span class="math inline">\(t \geq 0\)</span>, when <span class="math inline">\(y(0) = 1\)</span>.</p>
+<p><strong>Solution:</strong> The homogeneous equation is <span class="math display">\[
+  \frac{dy_h}{dt}(t) + 9y_h(t) = 0
+  \]</span> with initial condition <span class="math inline">\(y_h(0) = 1\)</span>. Its solution is of the form <span class="math display">\[
+  y_h(t) = C\, e^{-9t}
+  \]</span> for constant <span class="math inline">\(C\)</span>. Using the initial condition <span class="math display">\[
+  y_h(0) = C\, e^{-0} = C = 1
+  \]</span> gives <span class="math display">\[
+  y_h(t) = e^{-9t}
+  \]</span> The particular solution is of the form <span class="math display">\[
+  y_p(t) = C_1 e^{-t} + C_2 e^{-9t}
+  \]</span> Substitution and equating coefficients gives <span class="math inline">\(C_1 = \frac{1}{8}\)</span> and <span class="math inline">\(C_2 = -\frac{1}{8}\)</span>. The total solution is the sum of the two solutions or <span class="math display">\[
+  y(t) = \frac{1}{8} e^{-t} - \frac{1}{8} e^{-9t} + e^{-9t} = \frac{1}{8} e^{-t} + \frac{7}{8} e^{-9t}
+  \]</span></p>
 </div>
 </div>
 <div class="example">
@@ -496,7 +515,22 @@ Figure&nbsp;4.1: A series RC circuit connected to a battery by a switch.
 <p>Example</p>
 </div>
 <div class="example-container">
-<p>Find the impulse response of the LCCDE <span class="math display">\[\frac{dy}{dt}(t) + y(t) = \frac{dx}{dt}(t) + x(t)\]</span> It is already in the standard form. The homogeneous solution is the same as in Example 1, <span class="math display">\[y_h(t) = e^{-t}\]</span> however now <span class="math inline">\(M = N = 1\)</span> with <span class="math inline">\(b_1 = 1\)</span> and <span class="math inline">\(P(D) = D+1\)</span>. Thus, the impulse response is <span class="math display">\[h(t) = \underbrace{b_N}_{=1}\delta(t) + \left[ \underbrace{P(D)}_{D+1}y_h(t)\right]u(t) = \delta(t) + \left\{[D+1]e^{-t}\right\}u(t) = \delta(t) + [- e^{-t} + e^{-t}]u(t) = \delta(t)\]</span></p>
+<p>Find a solution to the differential equation <span class="math display">\[
+  \frac{dy}{dt}(t) + 9y(t) = e^{-t}
+  \]</span> for <span class="math inline">\(t \geq 0\)</span>, when <span class="math inline">\(y(0) = 1\)</span>.</p>
+<p><strong>Solution:</strong> The homogeneous equation is <span class="math display">\[
+  \frac{dy_h}{dt}(t) + 9y_h(t) = 0
+  \]</span> with initial condition <span class="math inline">\(y_h(0) = 1\)</span>. Its solution is of the form <span class="math display">\[
+  y_h(t) = C\, e^{-9t}
+  \]</span> for constant <span class="math inline">\(C\)</span>. Using the initial condition <span class="math display">\[
+  y_h(0) = C\, e^{-0} = C = 1
+  \]</span> gives <span class="math display">\[
+  y_h(t) = e^{-9t}
+  \]</span> The particular solution is of the form <span class="math display">\[
+  y_p(t) = C_1 e^{-t} + C_2 e^{-9t}
+  \]</span> Substitution and equating coefficients gives <span class="math inline">\(C_1 = \frac{1}{8}\)</span> and <span class="math inline">\(C_2 = -\frac{1}{8}\)</span>. The total solution is the sum of the two solutions or <span class="math display">\[
+  y(t) = \frac{1}{8} e^{-t} - \frac{1}{8} e^{-9t} + e^{-9t} = \frac{1}{8} e^{-t} + \frac{7}{8} e^{-9t}
+  \]</span></p>
 </div>
 </div>
 <div class="example">
@@ -504,7 +538,30 @@ Figure&nbsp;4.1: A series RC circuit connected to a battery by a switch.
 <p>Example</p>
 </div>
 <div class="example-container">
-<p>Find the impulse response of the LCCDE <span class="math display">\[\frac{d^2y}{dt^2}(t) + 7\frac{dy}{dt}y(t) + 10y(t) = x(t)\]</span> It is already in the standard form. The characteristic equation is given by <span class="math display">\[s^2 + 7s + 10 = 0\]</span> which has roots <span class="math inline">\(s_1 = -2\)</span> and <span class="math inline">\(s_2 = -5\)</span>. Thus the form of the solution is <span class="math display">\[y_h(t) = C_1e^{-2t} + C_2e^{-5t}\]</span> The special auxillary conditions are <span class="math inline">\(y_h(0) = 0\)</span> and <span class="math inline">\(y^\prime_h(0) = 1\)</span>. Using these conditions <span class="math display">\[y_h(0) = C_1e^{-2t} + C_2e^{-5t} |_{t = 0} = C_1 + C_2 = 0\]</span> <span class="math display">\[y^\prime_h(0) = -2C_1e^{-2t} - 5C_2e^{-5t} |_{t = 0} = -2C_1 -5C_2 = 1\]</span> Solving for the constants gives <span class="math inline">\(C_1 = \frac{1}{3}\)</span> and <span class="math inline">\(C_2 = -\frac{1}{3}\)</span>. Since <span class="math inline">\(P(D) = 1\)</span> and <span class="math inline">\(N = 2 \neq M = 0\)</span> the impulse response is <span class="math display">\[h(t) = \underbrace{b_N\delta(t)}_{=0} + \left[ \underbrace{P(D)}_{1}y_h(t)\right]u(t) = \frac{1}{3} e^{-2t}u(t) - \frac{1}{3} e^{-5t}u(t)\]</span></p>
+<p>Find the impulse response of the LCCDE <span class="math display">\[2\frac{dy}{dt}(t) + 2y(t) = 2x(t)\]</span></p>
+<p><strong>Solution:</strong></p>
+<p>In the standard form the LCCDE is <span class="math display">\[\frac{dy}{dt}(t) + y(t) = x(t)\]</span> The characteristic equation is given by <span class="math display">\[s + 1 = 0\]</span> which has a single root <span class="math inline">\(s_1 = -1\)</span>. The solution is of the form <span class="math display">\[y_h(t) = Ce^{-t}\]</span> with the special auxillary condition <span class="math inline">\(y(0) = 1\)</span>, so that <span class="math display">\[y_h(t) = e^{-t}\]</span> Since <span class="math inline">\(P(D) = 1\)</span> and <span class="math inline">\(N = 1 \neq M = 0\)</span> the impulse response is <span class="math display">\[h(t) = \underbrace{b_N\delta(t)}_{=0} + \left[ \underbrace{P(D)}_{1}y_h(t)\right]u(t) = e^{-t}u(t)\]</span></p>
+</div>
+</div>
+<div class="example">
+<div class="example-header">
+<p>Example</p>
+</div>
+<div class="example-container">
+<p>Find the impulse response of the LCCDE <span class="math display">\[\frac{dy}{dt}(t) + y(t) = \frac{dx}{dt}(t) + x(t)\]</span></p>
+<p><strong>Solution:</strong></p>
+<p>It is already in the standard form. The homogeneous solution is the same as in Example 1, <span class="math display">\[y_h(t) = e^{-t}\]</span> however now <span class="math inline">\(M = N = 1\)</span> with <span class="math inline">\(b_1 = 1\)</span> and <span class="math inline">\(P(D) = D+1\)</span>. Thus, the impulse response is <span class="math display">\[h(t) = \underbrace{b_N}_{=1}\delta(t) + \left[ \underbrace{P(D)}_{D+1}y_h(t)\right]u(t) = \delta(t) + \left\{[D+1]e^{-t}\right\}u(t)\]</span></p>
+<p>Expanding the term with the step function gives <span class="math display">\[h(t) = \delta(t) + [- e^{-t} + e^{-t}]u(t) = \delta(t)\]</span></p>
+</div>
+</div>
+<div class="example">
+<div class="example-header">
+<p>Example</p>
+</div>
+<div class="example-container">
+<p>Find the impulse response of the LCCDE <span class="math display">\[\frac{d^2y}{dt^2}(t) + 7\frac{dy}{dt}y(t) + 10y(t) = x(t)\]</span></p>
+<p><strong>Solution:</strong></p>
+<p>It is already in the standard form. The characteristic equation is given by <span class="math display">\[s^2 + 7s + 10 = 0\]</span> which has roots <span class="math inline">\(s_1 = -2\)</span> and <span class="math inline">\(s_2 = -5\)</span>. Thus the form of the solution is <span class="math display">\[y_h(t) = C_1e^{-2t} + C_2e^{-5t}\]</span> The special auxillary conditions are <span class="math inline">\(y_h(0) = 0\)</span> and <span class="math inline">\(y^\prime_h(0) = 1\)</span>. Using these conditions <span class="math display">\[y_h(0) = C_1e^{-2t} + C_2e^{-5t} |_{t = 0} = C_1 + C_2 = 0\]</span> <span class="math display">\[y^\prime_h(0) = -2C_1e^{-2t} - 5C_2e^{-5t} |_{t = 0} = -2C_1 -5C_2 = 1\]</span> Solving for the constants gives <span class="math inline">\(C_1 = \frac{1}{3}\)</span> and <span class="math inline">\(C_2 = -\frac{1}{3}\)</span>. Since <span class="math inline">\(P(D) = 1\)</span> and <span class="math inline">\(N = 2 \neq M = 0\)</span> the impulse response is <span class="math display">\[h(t) = \underbrace{b_N\delta(t)}_{=0} + \left[ \underbrace{P(D)}_{1}y_h(t)\right]u(t) = \frac{1}{3} e^{-2t}u(t) - \frac{1}{3} e^{-5t}u(t)\]</span></p>
 </div>
 </div>
 
