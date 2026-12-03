@@ -635,8 +635,11 @@ For $r < 0$ the tip of the arrow traces out an inward spiral, whereas for $r > 0
 
 ## Example Problems
 
-###
-
+:::{.example}
+::::{.example-header}
+Example
+::::
+::::{.example-container}
 Consider a signal described by the function
    $$
   x(t) = e^{-3t}\sin(10\pi t)u(t)
@@ -685,77 +688,16 @@ print -dpng example_2_7_1.png
    1. Create time slices from -2 seconds to 2 seconds in increments of 1 millisecond
    2. Compute the signal value at each time slice
    3. Plot the signal
-   
-###
 
-Find a solution to the differential equation
-  $$
-  \frac{dy}{dt}(t) + 9y(t) = e^{-t}
-  $$
-  for $t \geq 0$, when $y(0) = 1$.
+::::
+:::
 
-**Solution:**
-  The homogeneous equation is
-  $$
-  \frac{dy_h}{dt}(t) + 9y_h(t) = 0
-  $$
-  with initial condition $y_h(0) = 1$. Its solution is of the form
-  $$
-  y_h(t) = C\, e^{-9t} 
-  $$
-  for constant $C$. Using the initial condition
-  $$
-  y_h(0) = C\, e^{-0} = C = 1
-  $$
-  gives
-  $$
-  y_h(t) = e^{-9t} 
-  $$
-  The particular solution is of the form
-  $$
-  y_p(t) = C_1 e^{-t} + C_2 e^{-9t}
-  $$
-  Substitution and equating coefficients gives $C_1 = \frac{1}{8}$ and $C_2 = -\frac{1}{8}$. The total solution is the sum of the two solutions or
-  $$
-  y(t) = \frac{1}{8} e^{-t} - \frac{1}{8} e^{-9t} + e^{-9t} = \frac{1}{8} e^{-t} + \frac{7}{8} e^{-9t}
-  $$
 
-###
-
-Find a solution to the differential equation
-  $$
-  \frac{dy}{dt}(t) + 9y(t) = e^{-t}
-  $$
-  for $t \geq 0$, when $y(0) = 1$.
-
-**Solution:**
-  The homogeneous equation is
-  $$
-  \frac{dy_h}{dt}(t) + 9y_h(t) = 0
-  $$
-  with initial condition $y_h(0) = 1$. Its solution is of the form
-  $$
-  y_h(t) = C\, e^{-9t} 
-  $$
-  for constant $C$. Using the initial condition
-  $$
-  y_h(0) = C\, e^{-0} = C = 1
-  $$
-  gives
-  $$
-  y_h(t) = e^{-9t} 
-  $$
-  The particular solution is of the form
-  $$
-  y_p(t) = C_1 e^{-t} + C_2 e^{-9t}
-  $$
-  Substitution and equating coefficients gives $C_1 = \frac{1}{8}$ and $C_2 = -\frac{1}{8}$. The total solution is the sum of the two solutions or
-  $$
-  y(t) = \frac{1}{8} e^{-t} - \frac{1}{8} e^{-9t} + e^{-9t} = \frac{1}{8} e^{-t} + \frac{7}{8} e^{-9t}
-  $$
-
-###
-
+:::{.example}
+::::{.example-header}
+Example
+::::
+::::{.example-container}
 Compute the integral
     $$
     \int\limits_{-\infty}^{\infty} e^{-t^2} \, \delta(t-10)\; dt
@@ -772,6 +714,7 @@ Compute the integral
   $$
   \int\limits_{-\infty}^{\infty} e^{-t^2} \, \delta(t-10)\; dt = e^{-100} \approx 0
   $$ 
-
+::::
+:::
 
 
