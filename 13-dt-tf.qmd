@@ -20,7 +20,7 @@ $$
 
 We now consider a different decomposition based on the complex exponential, $z^n$ for $z \in \mathbb{C}$, rather than $\delta$ functions. As we will see this decomposition simplifies convolution, turning it into multiplication.
 
-## Eigenfunction $z^n$ and Transfer Function $H(z)$}
+## Eigenfunction $z^n$ and Transfer Function $H(z)$
 
 Let $x[n] = z^n$ for $z\in \mathbb{C}$, then $y[n] = h[n] * x[n] = x[n] * h[n]$ and by the definition of DT convolution
 
